@@ -1,0 +1,3 @@
+﻿total_properties: 0
+unique_properties: 0
+duplicate_names: 0

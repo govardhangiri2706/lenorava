@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learnova Franchise Management System - Premium frontend staging environment for EspoCRM integration.">
+  <title>Learnova Franchise Management System - Core Shell</title>
+
+  <!-- Google Fonts - Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'shimmer': 'pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Reusable custom styles overrides -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans">
+
+  <!-- Shell mount root -->
+  <div id="app-root"></div>
+
+  <!-- Lucide Icons Script -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core Scripts Staging (Global Namespaced components) -->
+  <script src="assets/js/services/api.js"></script>
+  <script src="assets/js/utils/helpers.js"></script>
+  <script src="assets/js/components/ui.js"></script>
+  <script src="assets/js/components/layout.js"></script>
+  <script src="assets/js/components/widgets.js"></script>
+  <script src="assets/js/layouts/dashboard-layout.js"></script>
+  <script src="assets/js/pages/landing.js"></script>
+  <script src="assets/js/pages/login-portal.js"></script>
+  <script src="assets/js/pages/student-registration.js"></script>
+  <script src="assets/js/pages/franchise-application.js"></script>
+  <script src="assets/js/pages/channel-partner-registration.js"></script>
+  <script src="assets/js/pages/investor-registration.js"></script>
+  <script src="assets/js/pages/admin-approval-engine.js"></script>
+  <script src="assets/js/pages/admin-dashboard.js"></script>
+  <script src="assets/js/pages/student-management.js"></script>
+  <script src="assets/js/pages/franchise-management.js"></script>
+  <script src="assets/js/pages/investor-management.js"></script>
+  <script src="assets/js/pages/channel-partner-management.js"></script>
+  <script src="assets/js/pages/lead-management.js"></script>
+  <script src="assets/js/pages/document-management.js"></script>
+  <script src="assets/js/pages/payment-management.js"></script>
+  <script src="assets/js/pages/revenue-sharing-management.js"></script>
+  <script src="assets/js/pages/training-management.js"></script>
+  <script src="assets/js/pages/support-ticket-management.js"></script>
+  <script src="assets/js/pages/reports-analytics.js"></script>
+  <script src="assets/js/pages/notification-management.js"></script>
+  <script src="assets/js/pages/student-dashboard.js"></script>
+  <script src="assets/js/pages/franchise-dashboard.js"></script>
+  <script src="assets/js/pages/trainer-dashboard.js"></script>
+  <script src="assets/js/pages/accounts-dashboard.js"></script>
+  <script src="assets/js/pages/support-executive-dashboard.js"></script>
+  <script src="assets/js/pages/channel-partner-dashboard.js"></script>
+  <script src="assets/js/pages/investor-dashboard.js"></script>
+  <script src="assets/js/pages/settings-management.js"></script>
+  <script src="assets/js/pages/user-management.js"></script>
+  <script src="assets/js/pages/role-permission-management.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- Initialize Application Controller -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Trigger app controller start
+      if (window.UI && typeof window.UI.init === 'function') {
+        window.UI.init();
+      } else {
+        console.error("[Learnova Hub Error] UI coordinator failed to load.");
+      }
+    });
+  </script>
+  <!-- Global Overlay Portal for dropdown elements -->
+  <div id="global-overlay-portal" class="fixed inset-0 pointer-events-none z-[9999] overflow-hidden"></div>
+</body>
+</html>

@@ -1,0 +1,2285 @@
+/**
+ * LEARNOVA OS - FRANCHISE OPERATIONS COMMAND CENTER
+ * Premium SaaS Edition (Comparable to FranchiseSoft)
+ * Includes Sliding Drawer, Notification Dropdown, and Recent Activity Feed
+ */
+
+// =========================================================================
+// 1. LEARNOVA CRM DATA STORE
+// =========================================================================
+const MockCRMDatabase = {
+  leads: [
+    { id: 'LEAD-CHN-201', name: 'Aditya Verma', email: 'aditya.verma@learnova.demo', location: 'Chennai', source: 'Web Inquiry', status: 'inquiry', date: '2026-06-26', value: '₹4,50,000' },
+    { id: 'LEAD-CBE-202', name: 'Priya Sharma', email: 'priya.sharma@learnova.demo', location: 'Coimbatore', source: 'Google Campaign', status: 'discussion', date: '2026-06-25', value: '₹4,50,000' },
+    { id: 'LEAD-MDU-203', name: 'Rajesh Patel', email: 'rajesh.patel@learnova.demo', location: 'Madurai', source: 'Referral', status: 'verification', date: '2026-06-22', value: '₹4,50,000' },
+    { id: 'LEAD-BLR-204', name: 'Karthik Subramanian', email: 'karthik.subramanian@learnova.demo', location: 'Bangalore', source: 'Web Inquiry', status: 'review', date: '2026-06-18', value: '₹4,50,000' },
+    { id: 'LEAD-HYD-205', name: 'Ananya Reddy', email: 'ananya.reddy@learnova.demo', location: 'Hyderabad', source: 'Direct Outbound', status: 'agreement', date: '2026-06-15', value: '₹4,50,000' },
+    { id: 'LEAD-CHN-206', name: 'Sanjay Nair', email: 'sanjay.nair@learnova.demo', location: 'Chennai', source: 'LinkedIn Outbound', status: 'payment', date: '2026-06-14', value: '₹4,50,000' },
+    { id: 'LEAD-CBE-207', name: 'Vijay Goel', email: 'vijay.goel@learnova.demo', location: 'Coimbatore', source: 'Web Inquiry', status: 'training', date: '2026-06-24', value: '₹4,50,000' },
+    { id: 'LEAD-MDU-208', name: 'Deepika Iyer', email: 'deepika.iyer@learnova.demo', location: 'Madurai', source: 'Broker Referral', status: 'launch', date: '2026-06-23', value: '₹4,50,000' }
+  ],
+  
+  franchises: [
+    {
+      id: 'FRAN-CHN-101',
+      companyName: 'Learnova Franchise – Chennai (Sample)',
+      ownerName: 'Sample Franchise Owner',
+      email: 'chennai@learnova.demo',
+      phone: '+91 98765 43210',
+      location: 'Chennai',
+      status: 'active',
+      joinedDate: '2024-03-15',
+      branchId: 'BR-CHN-001',
+      agreementId: 'AGR-CHN-101',
+      agreementStatus: 'Signed',
+      trainingStatus: 'Completed',
+      paymentStatus: 'Up to Date',
+      studentsCount: '120 (Sample)',
+      coursesOffered: ['Python Programming', 'Robotics', 'Artificial Intelligence', 'AR/VR', 'Cyber Security'],
+      training: {
+        progress: 100,
+        modules: [
+          { name: 'Franchise Agreement Signed', completed: true },
+          { name: 'Brand Guidelines Shared', completed: true },
+          { name: 'Staff Training Completed', completed: true },
+          { name: 'Branch Setup Completed', completed: true },
+          { name: 'Initial Marketing Campaign', completed: true },
+          { name: 'CRM Access Provided', completed: true }
+        ]
+      },
+      notes: [
+        { id: 'nt-1', author: 'System Administrator', date: '2026-06-25 10:15', body: 'Conducted annual center compliance check. Branch setup and CRM access verified.' },
+        { id: 'nt-2', author: 'System Administrator', date: '2024-03-15 09:00', body: 'Franchise agreement countersigned. Setup initiated.' }
+      ]
+    },
+    {
+      id: 'FRAN-CBE-102',
+      companyName: 'Learnova Franchise – Coimbatore (Sample)',
+      ownerName: 'Ramanathan K.',
+      email: 'coimbatore@learnova.demo',
+      phone: '+91 98765 43211',
+      location: 'Coimbatore',
+      status: 'active',
+      joinedDate: '2024-04-20',
+      branchId: 'BR-CBE-002',
+      agreementId: 'AGR-CBE-102',
+      agreementStatus: 'Signed',
+      trainingStatus: 'Completed',
+      paymentStatus: 'Up to Date',
+      studentsCount: '98 (Sample)',
+      coursesOffered: ['Python Programming', 'Robotics', 'Artificial Intelligence'],
+      training: {
+        progress: 100,
+        modules: [
+          { name: 'Franchise Agreement Signed', completed: true },
+          { name: 'Brand Guidelines Shared', completed: true },
+          { name: 'Staff Training Completed', completed: true },
+          { name: 'Branch Setup Completed', completed: true },
+          { name: 'Initial Marketing Campaign', completed: true },
+          { name: 'CRM Access Provided', completed: true }
+        ]
+      },
+      notes: [
+        { id: 'nt-3', author: 'System Administrator', date: '2024-04-20 14:00', body: 'Onboarding training modules successfully cleared. LMS account mapping activated.' }
+      ]
+    },
+    {
+      id: 'FRAN-MDU-103',
+      companyName: 'Learnova Franchise – Madurai (Sample)',
+      ownerName: 'Subramanian S.',
+      email: 'madurai@learnova.demo',
+      phone: '+91 98765 43212',
+      location: 'Madurai',
+      status: 'pending',
+      joinedDate: '2026-05-01',
+      branchId: 'BR-MDU-003',
+      agreementId: 'AGR-MDU-103',
+      agreementStatus: 'Under Review',
+      trainingStatus: 'In Progress',
+      paymentStatus: 'Pending',
+      studentsCount: '0 (Sample)',
+      coursesOffered: ['Python Programming', 'Robotics'],
+      training: {
+        progress: 50,
+        modules: [
+          { name: 'Franchise Agreement Signed', completed: true },
+          { name: 'Brand Guidelines Shared', completed: true },
+          { name: 'Staff Training Completed', completed: true },
+          { name: 'Branch Setup Completed', completed: false },
+          { name: 'Initial Marketing Campaign', completed: false },
+          { name: 'CRM Access Provided', completed: false }
+        ]
+      },
+      notes: [
+        { id: 'nt-4', author: 'System Administrator', date: '2026-05-05 16:20', body: 'Madurai center layout mockups approved. Initial shipment of STEM robotics kits scheduled.' }
+      ]
+    },
+    {
+      id: 'FRAN-BLR-104',
+      companyName: 'Learnova Franchise – Bangalore (Sample)',
+      ownerName: 'Krishnan J.',
+      email: 'bangalore@learnova.demo',
+      phone: '+91 98765 43213',
+      location: 'Bangalore',
+      status: 'suspended',
+      joinedDate: '2023-01-10',
+      branchId: 'BR-BLR-004',
+      agreementId: 'AGR-BLR-104',
+      agreementStatus: 'Signed',
+      trainingStatus: 'Completed',
+      paymentStatus: 'Overdue',
+      studentsCount: '45 (Sample)',
+      coursesOffered: ['Python Programming', 'Robotics', 'Artificial Intelligence', 'AR/VR', 'Cyber Security'],
+      training: {
+        progress: 100,
+        modules: [
+          { name: 'Franchise Agreement Signed', completed: true },
+          { name: 'Brand Guidelines Shared', completed: true },
+          { name: 'Staff Training Completed', completed: true },
+          { name: 'Branch Setup Completed', completed: true },
+          { name: 'Initial Marketing Campaign', completed: true },
+          { name: 'CRM Access Provided', completed: true }
+        ]
+      },
+      notes: [
+        { id: 'nt-5', author: 'Finance Auditor', date: '2026-01-15 11:30', body: 'License royalty invoice payments flagged. Support portal suspended pending credit clearance.' }
+      ]
+    },
+    {
+      id: 'FRAN-HYD-105',
+      companyName: 'Learnova Franchise – Hyderabad (Sample)',
+      ownerName: 'Venkatesh P.',
+      email: 'hyderabad@learnova.demo',
+      phone: '+91 98765 43214',
+      location: 'Hyderabad',
+      status: 'active',
+      joinedDate: '2025-02-28',
+      branchId: 'BR-HYD-005',
+      agreementId: 'AGR-HYD-105',
+      agreementStatus: 'Signed',
+      trainingStatus: 'Completed',
+      paymentStatus: 'Up to Date',
+      studentsCount: '112 (Sample)',
+      coursesOffered: ['Python Programming', 'Robotics', 'Artificial Intelligence', 'Cyber Security'],
+      training: {
+        progress: 100,
+        modules: [
+          { name: 'Franchise Agreement Signed', completed: true },
+          { name: 'Brand Guidelines Shared', completed: true },
+          { name: 'Staff Training Completed', completed: true },
+          { name: 'Branch Setup Completed', completed: true },
+          { name: 'Initial Marketing Campaign', completed: true },
+          { name: 'CRM Access Provided', completed: true }
+        ]
+      },
+      notes: [
+        { id: 'nt-6', author: 'System Administrator', date: '2025-03-15 14:00', body: 'Hyderabad branch grand opening launched. Excellent response for core curriculum camps.' }
+      ]
+    }
+  ],
+
+  branches: [
+    { id: 'BR-CHN-001', name: 'Anna Nagar Branch', manager: 'Srinivasan R.', address: '12 Tenth Main Rd, Anna Nagar, Chennai - 600040', city: 'Chennai', students: 120, capacity: 200, staffCount: 4, revenue: '₹2,84,000', status: 'active', openingDate: '2024-04-15' },
+    { id: 'BR-CBE-002', name: 'Gandhipuram Branch', manager: 'Rajesh Kumar', address: '45 Power House Rd, Gandhipuram, Coimbatore - 641012', city: 'Coimbatore', students: 98, capacity: 150, staffCount: 5, revenue: '₹1,96,000', status: 'active', openingDate: '2024-05-20' },
+    { id: 'BR-MDU-003', name: 'K.K. Nagar Branch', manager: 'Meenakshi Sundaram', address: '78 Lake View Rd, K.K. Nagar, Madurai - 625020', city: 'Madurai', students: 0, capacity: 150, staffCount: 0, revenue: '₹0', status: 'pending', openingDate: '2026-08-01' },
+    { id: 'BR-BLR-004', name: 'Jayanagar Branch', manager: 'Ramesh Rao', address: '250 9th Main Rd, Jayanagar, Bangalore - 560041', city: 'Bangalore', students: 45, capacity: 100, staffCount: 3, revenue: '₹90,000', status: 'suspended', openingDate: '2023-02-15' },
+    { id: 'BR-HYD-005', name: 'Banjara Hills Branch', manager: 'Venkat Prasad', address: '8-2-293 Road No 82, Banjara Hills, Hyderabad - 500034', city: 'Hyderabad', students: 112, capacity: 150, staffCount: 6, revenue: '₹2,24,000', status: 'active', openingDate: '2025-03-15' }
+  ],
+
+  students: [
+    { id: 'STU-CHN-501', name: 'Rahul Sharma', parentName: 'Sanjay Sharma', email: 'sanjay.sharma@yahoo.in', branch: 'Anna Nagar Branch', course: 'Python Programming', status: 'active', date: '2024-05-12' },
+    { id: 'STU-CHN-502', name: 'Aarav Iyer', parentName: 'Deepika Iyer', email: 'deepika.iyer@gmail.com', branch: 'Anna Nagar Branch', course: 'Robotics', status: 'active', date: '2024-06-01' },
+    { id: 'STU-CBE-503', name: 'Kavya Nair', parentName: 'Sanjay Nair', email: 'sanjay.nair@gmail.com', branch: 'Gandhipuram Branch', course: 'Artificial Intelligence', status: 'active', date: '2024-07-15' },
+    { id: 'STU-HYD-504', name: 'Aditya Patel', parentName: 'Rajesh Patel', email: 'rajesh.patel@gmail.com', branch: 'Banjara Hills Branch', course: 'Cyber Security', status: 'active', date: '2025-04-12' },
+    { id: 'STU-BLR-505', name: 'Diya Rao', parentName: 'Ramesh Rao', email: 'ramesh.rao@gmail.com', branch: 'Jayanagar Branch', course: 'AR/VR', status: 'active', date: '2023-04-11' },
+    { id: 'STU-HYD-506', name: 'Anish Reddy', parentName: 'Ananya Reddy', email: 'ananya.reddy@gmail.com', branch: 'Banjara Hills Branch', course: 'Python Programming', status: 'active', date: '2025-05-01' },
+    { id: 'STU-CHN-507', name: 'Meera Verma', parentName: 'Aditya Verma', email: 'aditya.verma@gmail.com', branch: 'Anna Nagar Branch', course: 'Robotics', status: 'active', date: '2024-05-15' },
+    { id: 'STU-CBE-508', name: 'Rohan Das', parentName: 'Kalyan Das', email: 'kalyan.das@gmail.com', branch: 'Gandhipuram Branch', course: 'Artificial Intelligence', status: 'active', date: '2024-08-10' }
+  ],
+
+  courses: [
+    { id: 'CRS-PY', name: 'Python Programming', ageGroup: 'Ages 12-16', duration: '12 Weeks', price: '₹15,000', enrolled: 120, category: 'programming' },
+    { id: 'CRS-RB', name: 'Robotics', ageGroup: 'Ages 10-14', duration: '16 Weeks', price: '₹18,000', enrolled: 98, category: 'robotics' },
+    { id: 'CRS-AI', name: 'Artificial Intelligence', ageGroup: 'Ages 14-18', duration: '16 Weeks', price: '₹22,000', enrolled: 85, category: 'programming' },
+    { id: 'CRS-VR', name: 'AR/VR', ageGroup: 'Ages 12-16', duration: '12 Weeks', price: '₹16,500', enrolled: 72, category: 'robotics' },
+    { id: 'CRS-CS', name: 'Cyber Security', ageGroup: 'Ages 14-18', duration: '12 Weeks', price: '₹20,000', enrolled: 45, category: 'programming' }
+  ],
+
+  staff: [
+    { id: 'STF-CHN-801', name: 'Srinivasan R.', role: 'Branch Manager', branch: 'Anna Nagar Branch', certLevel: 'Certified Director', phone: '+91 98765 11111', status: 'active' },
+    { id: 'STF-CBE-802', name: 'Rajesh Kumar', role: 'Branch Manager', branch: 'Gandhipuram Branch', certLevel: 'Certified Director', phone: '+91 98765 22222', status: 'active' },
+    { id: 'STF-MDU-803', name: 'Meenakshi Sundaram', role: 'Branch Manager', branch: 'K.K. Nagar Branch', certLevel: 'Certified Director', phone: '+91 98765 33333', status: 'active' },
+    { id: 'STF-BLR-804', name: 'Ramesh Rao', role: 'Branch Manager', branch: 'Jayanagar Branch', certLevel: 'Certified Director', phone: '+91 98765 44444', status: 'active' },
+    { id: 'STF-HYD-805', name: 'Venkat Prasad', role: 'Branch Manager', branch: 'Banjara Hills Branch', certLevel: 'Certified Director', phone: '+91 98765 55555', status: 'active' },
+    { id: 'STF-CHN-806', name: 'Vijay Goel', role: 'Lead STEM Coach', branch: 'Anna Nagar Branch', certLevel: 'Level 3 STEM Master', phone: '+91 98765 66666', status: 'active' },
+    { id: 'STF-CHN-807', name: 'Aishwarya R.', role: 'Lead Robotics Coach', branch: 'Anna Nagar Branch', certLevel: 'Level 2 STEM Coach', phone: '+91 98765 77777', status: 'active' }
+  ],
+
+  payments: [
+    { id: 'INV-ROY-042', invoiceNum: 'INV-ROY-042', franchiseName: 'Learnova Franchise – Chennai (Sample)', amount: '₹42,000', date: '2026-07-01', status: 'paid' },
+    { id: 'INV-ROY-043', invoiceNum: 'INV-ROY-043', franchiseName: 'Learnova Franchise – Coimbatore (Sample)', amount: '₹38,000', date: '2026-07-01', status: 'paid' },
+    { id: 'INV-ROY-044', invoiceNum: 'INV-ROY-044', franchiseName: 'Learnova Franchise – Bangalore (Sample)', amount: '₹38,000', date: '2026-01-01', status: 'overdue' },
+    { id: 'INV-ROY-045', invoiceNum: 'INV-ROY-045', franchiseName: 'Learnova Franchise – Hyderabad (Sample)', amount: '₹75,000', date: '2026-04-15', status: 'paid' },
+    { id: 'INV-INIT-046', invoiceNum: 'INV-INIT-046', franchiseName: 'Learnova Franchise – Madurai (Sample)', amount: '₹4,50,000', date: '2026-05-15', status: 'unpaid' },
+    { id: 'INV-INIT-047', invoiceNum: 'INV-INIT-047', franchiseName: 'Learnova Franchise – Chennai (Sample)', amount: '₹4,50,000', date: '2024-03-15', status: 'paid' }
+  ],
+
+  agreements: [
+    { id: 'AGR-CHN-101', title: 'Master Franchise Agreement v3.4', franchisee: 'Learnova Franchise – Chennai (Sample)', type: 'MFA', signedDate: '2024-03-15', expiryDate: '2029-03-15', documentUrl: 'Learnova_MFA_Chennai.pdf', status: 'signed' },
+    { id: 'AGR-CBE-102', title: 'Master Franchise Agreement v3.4', franchisee: 'Learnova Franchise – Coimbatore (Sample)', type: 'MFA', signedDate: '2024-04-20', expiryDate: '2029-04-20', documentUrl: 'Learnova_MFA_Coimbatore.pdf', status: 'signed' },
+    { id: 'AGR-MDU-103', title: 'Master Franchise Agreement v3.4', franchisee: 'Learnova Franchise – Madurai (Sample)', type: 'MFA', signedDate: 'Pending Review', expiryDate: 'TBD', documentUrl: 'Learnova_MFA_Madurai_Draft.pdf', status: 'review' },
+    { id: 'AGR-BLR-104', title: 'Master Franchise Agreement v3.2', franchisee: 'Learnova Franchise – Bangalore (Sample)', type: 'MFA', signedDate: '2023-01-15', expiryDate: '2028-01-15', documentUrl: 'Learnova_MFA_Bangalore.pdf', status: 'signed' },
+    { id: 'AGR-HYD-105', title: 'Master Franchise Agreement v3.4', franchisee: 'Learnova Franchise – Hyderabad (Sample)', type: 'MFA', signedDate: '2025-03-05', expiryDate: '2030-03-05', documentUrl: 'Learnova_MFA_Hyderabad.pdf', status: 'signed' }
+  ],
+
+  documents: [
+    { id: 'DOC-AGR', name: 'Learnova_Franchise_Agreement_Chennai.pdf', size: '2.4 MB', category: 'legal', type: 'pdf' },
+    { id: 'DOC-BRAND', name: 'Learnova_Brand_Guidelines_v2.0.pdf', size: '4.8 MB', category: 'brand', type: 'pdf' },
+    { id: 'DOC-OPS', name: 'Learnova_Operations_Manual_India.pdf', size: '12.6 MB', category: 'operational', type: 'pdf' },
+    { id: 'DOC-MKTG', name: 'Learnova_Local_Marketing_Kit_2026.zip', size: '18.2 MB', category: 'marketing', type: 'zip' },
+    { id: 'DOC-TRNG', name: 'STEM_Educator_Training_Materials.zip', size: '24.5 MB', category: 'curriculum', type: 'zip' },
+    { id: 'DOC-AUDIT', name: 'Pre_Launch_Compliance_Audit_Checklist.pdf', size: '1.1 MB', category: 'operational', type: 'pdf' }
+  ],
+  
+  reports: {
+    kpis: [
+      { name: 'Prospect Conversion Rate', value: '14.8%', growth: '+2.4%' },
+      { name: 'Average STEM Attendance', value: '92.4%', growth: '+0.5%' },
+      { name: 'Classroom Operational Capacity', value: '84.0%', growth: '+4.1%' },
+      { name: 'Monthly Royalty Expansion', value: '₹3,42,000', growth: '+12.8%' }
+    ],
+    trends: [
+      { month: 'January', enrollment: 310, activeBranches: 4, grossRevenue: '₹7,20,000' },
+      { month: 'February', enrollment: 328, activeBranches: 4, grossRevenue: '₹8,40,000' },
+      { month: 'March', enrollment: 342, activeBranches: 4, grossRevenue: '₹9,00,000' },
+      { month: 'April', enrollment: 360, activeBranches: 4, grossRevenue: '₹9,60,000' },
+      { month: 'May', enrollment: 382, activeBranches: 4, grossRevenue: '₹10,10,000' },
+      { month: 'June', enrollment: 397, activeBranches: 4, grossRevenue: '₹10,54,200' }
+    ]
+  }
+};
+
+// =========================================================================
+// 2. CRM API CLIENT MODULE
+// =========================================================================
+const LearnovaCRMClient = {
+  getLeads: function(query = '') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.leads];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(lead => 
+            lead.name.toLowerCase().includes(q) || 
+            lead.location.toLowerCase().includes(q)
+          );
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getFranchises: function(query = '', status = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.franchises];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(f => 
+            f.ownerName.toLowerCase().includes(q) || 
+            f.companyName.toLowerCase().includes(q) || 
+            f.location.toLowerCase().includes(q)
+          );
+        }
+        if (status !== 'all') {
+          results = results.filter(f => f.status === status);
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getFranchise: function(id) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const item = MockCRMDatabase.franchises.find(f => f.id === id);
+        if (item) {
+          const copy = JSON.parse(JSON.stringify(item));
+          copy.branch = MockCRMDatabase.branches.find(b => b.id === item.branchId);
+          copy.agreement = MockCRMDatabase.agreements.find(a => a.id === item.agreementId);
+          copy.payments = MockCRMDatabase.payments.filter(p => p.franchiseName === item.companyName);
+          resolve(copy);
+        } else {
+          reject(new Error('Franchise academy not found'));
+        }
+      }, 150);
+    });
+  },
+
+  updateFranchise: function(id, data) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const idx = MockCRMDatabase.franchises.findIndex(f => f.id === id);
+        if (idx !== -1) {
+          MockCRMDatabase.franchises[idx] = { ...MockCRMDatabase.franchises[idx], ...data };
+          resolve(MockCRMDatabase.franchises[idx]);
+        } else {
+          reject(new Error('Franchise academy not found'));
+        }
+      }, 200);
+    });
+  },
+
+  addNote: function(franchiseId, body, author = 'System Administrator') {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const f = MockCRMDatabase.franchises.find(f => f.id === franchiseId);
+        if (f) {
+          const noteObj = {
+            id: 'nt-' + Date.now(),
+            author: author,
+            date: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            body: body
+          };
+          f.notes.unshift(noteObj);
+          resolve(noteObj);
+        } else {
+          reject(new Error('Franchise academy not found'));
+        }
+      }, 150);
+    });
+  },
+
+  deleteNote: function(franchiseId, noteId) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const f = MockCRMDatabase.franchises.find(f => f.id === franchiseId);
+        if (f) {
+          const nIdx = f.notes.findIndex(n => n.id === noteId);
+          if (nIdx !== -1) {
+            f.notes.splice(nIdx, 1);
+            resolve(true);
+          } else {
+            reject(new Error('Note not found'));
+          }
+        } else {
+          reject(new Error('Franchise academy not found'));
+        }
+      }, 150);
+    });
+  },
+
+  signAgreement: function(franchiseId) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        const f = MockCRMDatabase.franchises.find(f => f.id === franchiseId);
+        if (f) {
+          const ag = MockCRMDatabase.agreements.find(a => a.id === f.agreementId);
+          if (ag) {
+            ag.status = 'signed';
+            ag.signedDate = new Date().toISOString().split('T')[0];
+          }
+          f.status = 'active';
+          f.training.progress = 100;
+          f.training.modules.forEach(m => m.completed = true);
+          resolve(f);
+        } else {
+          reject(new Error('Franchise academy not found'));
+        }
+      }, 200);
+    });
+  },
+
+  getBranches: function(query = '', status = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.branches];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(b => 
+            b.name.toLowerCase().includes(q) || 
+            b.manager.toLowerCase().includes(q)
+          );
+        }
+        if (status !== 'all') {
+          results = results.filter(b => b.status === status);
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getStudents: function(query = '', branchFilter = 'all', courseFilter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.students];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(s => 
+            s.name.toLowerCase().includes(q) || 
+            s.parentName.toLowerCase().includes(q)
+          );
+        }
+        if (branchFilter !== 'all') {
+          results = results.filter(s => s.branch === branchFilter);
+        }
+        if (courseFilter !== 'all') {
+          results = results.filter(s => s.course === courseFilter);
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getCourses: function(query = '', cat = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.courses];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(c => c.name.toLowerCase().includes(q));
+        }
+        if (cat !== 'all') {
+          results = results.filter(c => c.category === cat);
+        }
+        resolve(results);
+      }, 200);
+    });
+  },
+
+  getStaff: function(query = '', branchFilter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.staff];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(sf => sf.name.toLowerCase().includes(q) || sf.role.toLowerCase().includes(q));
+        }
+        if (branchFilter !== 'all') {
+          results = results.filter(sf => sf.branch === branchFilter);
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getPayments: function(query = '', statusFilter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.payments];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(p => p.invoiceNum.toLowerCase().includes(q) || p.franchiseName.toLowerCase().includes(q));
+        }
+        if (statusFilter !== 'all') {
+          results = results.filter(p => p.status === statusFilter);
+        }
+        resolve(results);
+      }, 250);
+    });
+  },
+
+  getAgreements: function(query = '', statusFilter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.agreements];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(ag => ag.title.toLowerCase().includes(q) || ag.franchisee.toLowerCase().includes(q));
+        }
+        if (statusFilter !== 'all') {
+          results = results.filter(ag => ag.status === statusFilter);
+        }
+        resolve(results);
+      }, 200);
+    });
+  },
+
+  getDocuments: function(query = '', catFilter = 'all') {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        let results = [...MockCRMDatabase.documents];
+        if (query) {
+          const q = query.toLowerCase();
+          results = results.filter(doc => doc.name.toLowerCase().includes(q));
+        }
+        if (catFilter !== 'all') {
+          results = results.filter(doc => doc.category === catFilter);
+        }
+        resolve(results);
+      }, 200);
+    });
+  },
+
+  getReports: function() {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(MockCRMDatabase.reports);
+      }, 200);
+    });
+  }
+};
+
+// =========================================================================
+// 3. UI OPERATIONS COMMAND CONTROLLER
+// =========================================================================
+const UI = {
+  state: {
+    activeView: 'dashboard',
+    selectedFranchiseId: 'FRAN-CHN-101',
+    activeDetailSubTab: 'overview',
+    activeSettingsTab: 'general',
+    activeChartSource: 'revenue',
+    
+    // View Filters & Pagers
+    franchises: { query: '', status: 'all', page: 1, limit: 5 },
+    branches: { query: '', status: 'all', page: 1, limit: 5 },
+    students: { query: '', branch: 'all', course: 'all', page: 1, limit: 5 },
+    staff: { query: '', branch: 'all', page: 1, limit: 5 },
+    payments: { query: '', status: 'all', page: 1, limit: 5 },
+    agreements: { query: '', status: 'all', page: 1, limit: 5 },
+    courses: { query: '', category: 'all' },
+    documents: { query: '', category: 'all' },
+    
+    tasks: [
+      { id: 't-1', label: 'Verify Subramanian S.\'s building zoning approval certifications in Madurai', completed: false },
+      { id: 't-2', label: 'Review initial Python Programming curriculum kits mapping for Banjara Hills Branch', completed: false },
+      { id: 't-3', label: 'Approve grand opening local marketing assets for Gandhipuram Branch', completed: true },
+      { id: 't-4', label: 'Schedule certified STEM Master Coach auditing for Anna Nagar Branch staff', completed: false }
+    ],
+    notifications: [
+      { id: 'n-1', text: '<b>New Lead:</b> Aditya Verma submitted enquiry for Chennai territory.', time: '10 mins ago', unread: true },
+      { id: 'n-2', text: '<b>Agreement Signed:</b> Ramanathan K. signed Master Franchise Agreement.', time: '2 hours ago', unread: true },
+      { id: 'n-3', text: '<b>Payment Logged:</b> Franchise fee payment of ₹4,50,000 received from Learnova Franchise – Madurai (Sample).', time: '1 day ago', unread: false }
+    ]
+  },
+
+  init: function() {
+    this.initSidebar();
+    this.initClock();
+    this.initGlobalSearch();
+    this.initDetailTabs();
+    this.initSettingsTabs();
+    this.initChecklist();
+    this.initSignaturePad();
+    this.initEditForm();
+    this.initSystemTriggers();
+    
+    // Close dropdowns if click is outside elements
+    document.addEventListener('click', (e) => {
+      const panel = document.getElementById('notification-dropdown-panel');
+      const bell = document.querySelector('.notification-bell');
+      if (panel && bell && !bell.contains(e.target) && !panel.contains(e.target)) {
+        panel.classList.remove('active');
+      }
+
+      const menu = document.getElementById('profile-dropdown-menu');
+      const badge = document.querySelector('.user-profile-badge');
+      if (menu && badge && !badge.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.remove('active');
+      }
+    });
+
+    this.navigateTo(this.state.activeView);
+  },
+
+  navigateTo: function(viewId) {
+    this.closeMobileSidebar();
+    this.showSpinner();
+    this.state.activeView = viewId;
+
+    // Sidebar items class toggling
+    document.querySelectorAll('.nav-item').forEach(item => {
+      if (item.getAttribute('data-view') === viewId) item.classList.add('active');
+      else item.classList.remove('active');
+    });
+
+    // Content viewports toggle
+    document.querySelectorAll('.tab-view').forEach(panel => {
+      if (panel.id === `${viewId}-view`) panel.classList.add('active-view');
+      else panel.classList.remove('active-view');
+    });
+
+    // Update Top Header Title using Learnova nomenclature
+    const titleMap = {
+      'dashboard': 'Learnova Franchise Command Center',
+      'franchise-leads': 'Franchise Enquiries',
+      'franchises': 'Franchise Partners',
+      'branches': 'Branches',
+      'students': 'Students',
+      'courses': 'Courses',
+      'staff': 'Staff',
+      'payments': 'Payments',
+      'agreements': 'Agreements',
+      'documents': 'Documents',
+      'reports': 'Reports',
+      'settings': 'Settings',
+      'franchise-detail': 'Franchise Partner Profile'
+    };
+    
+    document.getElementById('view-title').textContent = titleMap[viewId] || 'Learnova OS';
+
+    // Synchronize views inputs
+    this.syncFilterControls(viewId);
+
+    // Call dynamic renderers
+    setTimeout(() => {
+      this.renderViewData(viewId);
+      this.hideSpinner();
+    }, 300); 
+  },
+
+  renderViewData: function(viewId) {
+    switch(viewId) {
+      case 'dashboard':
+        this.renderDashboardView();
+        break;
+      case 'franchise-leads':
+        this.renderPipelineView();
+        break;
+      case 'franchises':
+        this.renderFranchisesTable();
+        break;
+      case 'franchise-detail':
+        this.renderFranchiseDetails();
+        break;
+      case 'branches':
+        this.renderBranchesTable();
+        break;
+      case 'students':
+        this.renderStudentsTable();
+        break;
+      case 'courses':
+        this.renderCoursesGrid();
+        break;
+      case 'staff':
+        this.renderStaffTable();
+        break;
+      case 'payments':
+        this.renderPaymentsTable();
+        break;
+      case 'agreements':
+        this.renderAgreementsTable();
+        break;
+      case 'documents':
+        this.renderDocumentsGrid();
+        break;
+      case 'reports':
+        this.renderReportsView();
+        break;
+      case 'settings':
+        this.renderSettingsView();
+        break;
+    }
+  },
+
+  renderDashboardView: function() {
+    const activeFranchisees = MockCRMDatabase.franchises.filter(f => f.status === 'active').length;
+    const pendingFranchisees = MockCRMDatabase.franchises.filter(f => f.status === 'pending').length;
+    const activeBranches = MockCRMDatabase.branches.filter(b => b.status === 'active').length;
+    const enrolledCount = MockCRMDatabase.students.filter(s => s.status === 'active').length;
+    const leadsCount = MockCRMDatabase.leads.length;
+
+    document.getElementById('stat-total-leads').textContent = leadsCount;
+    document.getElementById('stat-active-franchises').textContent = activeFranchisees;
+    document.getElementById('stat-pending-approvals').textContent = pendingFranchisees;
+    document.getElementById('stat-active-branches').textContent = activeBranches;
+    document.getElementById('stat-students-enrolled').textContent = enrolledCount;
+
+    // Load recent enquiries
+    const enquiresList = document.getElementById('recent-enquiries-list');
+    if (enquiresList) {
+      enquiresList.innerHTML = MockCRMDatabase.leads.slice(0, 4).map(lead => {
+        const initials = lead.name.split(' ').map(n => n[0]).join('');
+        return `
+          <div class="enquiry-row">
+            <div class="enquiry-profile">
+              <div class="enquiry-avatar">${initials}</div>
+              <div class="enquiry-details">
+                <span class="enquiry-name">${lead.name}</span>
+                <span class="enquiry-region">${lead.location} &bull; Channel: ${lead.source}</span>
+              </div>
+            </div>
+            <div class="enquiry-meta">
+              <span class="status-badge ${lead.status}">${lead.status === 'day' ? 'Discovery Day' : lead.status === 'fdd' ? 'FDD Review' : lead.status}</span>
+              <span class="enquiry-date">${lead.date}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    this.renderNotificationsList();
+    this.renderTasksList();
+    this.renderPerformanceCharts();
+    this.renderRecentActivityFeed();
+
+    // Summary count bindings using proper franchise acquisition terminology
+    const pipelineCounts = { inquiry: 0, discovery: 0, fdd: 0, day: 0, approval: 0 };
+    MockCRMDatabase.leads.forEach(lead => {
+      if (pipelineCounts.hasOwnProperty(lead.status)) pipelineCounts[lead.status]++;
+    });
+    
+    const leadCountVals = Object.values(pipelineCounts);
+    const maxVal = Math.max(1, ...leadCountVals);
+
+    Object.keys(pipelineCounts).forEach(k => {
+      const el = document.getElementById(`count-${k}`);
+      if (el) el.textContent = pipelineCounts[k];
+      
+      const fillEl = document.getElementById(`fill-${k}`);
+      if (fillEl) {
+        const percentage = Math.round((pipelineCounts[k] / maxVal) * 100);
+        fillEl.style.width = pipelineCounts[k] > 0 ? `${Math.max(12, percentage)}%` : '0%';
+      }
+    });
+
+    this.renderFollowUpsList();
+  },
+
+  renderPipelineView: function() {
+    const container = document.getElementById('leads-pipeline-board');
+    if (!container) return;
+
+    const stages = [
+      { key: 'inquiry', label: '1. Inquiry Intake' },
+      { key: 'discovery', label: '2. Discovery Call' },
+      { key: 'fdd', label: '3. FDD Review' },
+      { key: 'day', label: '4. Discovery Day' },
+      { key: 'approval', label: '5. Executive Approval' }
+    ];
+
+    container.innerHTML = stages.map(st => {
+      const items = MockCRMDatabase.leads.filter(l => l.status === st.key);
+      const cardsHtml = items.map(item => `
+        <div class="pipeline-item-card" draggable="true" ondragstart="UI.handlePipelineDragStart(event, '${st.key}', '${item.id}')">
+          <div class="pipeline-item-name">${item.name}</div>
+          <div class="pipeline-item-desc">${item.location} &bull; ${item.source}</div>
+          <div class="pipeline-item-footer">
+            <span>License Fee</span>
+            <span style="font-weight:600; color:var(--primary-brand);">${item.value}</span>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="pipeline-stage" ondragover="UI.handlePipelineDragOver(event)" ondrop="UI.handlePipelineDrop(event, '${st.key}')">
+          <div class="stage-header">
+            <span>${st.label}</span>
+            <span class="stage-card-count">${items.length}</span>
+          </div>
+          <div class="pipeline-cards-wrapper">
+            ${cardsHtml.length > 0 ? cardsHtml : '<div style="font-size:0.7rem; text-align:center; padding:16px; color:var(--text-muted);">Stage Empty</div>'}
+          </div>
+        </div>
+      `;
+    }).join('');
+  },
+
+  renderFranchisesTable: function() {
+    const filter = this.state.franchises;
+    LearnovaCRMClient.getFranchises(filter.query, filter.status).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const tbody = document.getElementById('franchise-table-body');
+      if (!tbody) return;
+
+      if (paginated.length === 0) {
+        tbody.innerHTML = this.getEmptyStateHtml('No matching academies found in CRM.', 'Verify your search input or query filters.');
+        this.renderPaginationUI('franchise-pagination', filter, pages, total);
+        return;
+      }
+
+      tbody.innerHTML = paginated.map((item, idx) => {
+        const branchObj = MockCRMDatabase.branches.find(b => b.id === item.branchId) || { name: 'TBD', address: 'TBD', students: 0 };
+        const initials = item.ownerName.split(' ').map(n => n[0]).join('');
+        const colorIdx = (idx % 6) + 1;
+        return `
+          <tr>
+            <td>
+              <div class="table-franchise-name">${item.companyName}</div>
+              <div class="table-meta-sub">UUID: ${item.id} &bull; Execution Date: ${item.joinedDate}</div>
+            </td>
+            <td>
+              <div class="table-avatar-cell">
+                <div class="table-avatar color-${colorIdx}">${initials}</div>
+                <div>
+                  <div style="font-weight:600; color:var(--text-main);">${item.ownerName}</div>
+                  <div class="table-meta-sub">${item.email} &bull; ${item.phone}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:500; color:var(--text-sub);">${branchObj.name}</div>
+              <div class="table-meta-sub">${item.location}</div>
+            </td>
+            <td>
+              <span class="status-badge ${item.status}">${item.status}</span>
+            </td>
+            <td>
+              <div style="font-weight:600; color:var(--text-main);">${branchObj.students}</div>
+              <div class="table-meta-sub">Active Students</div>
+            </td>
+            <td>
+              <div class="action-cell">
+                <button class="btn-secondary" style="padding: 5px 12px; font-size:0.75rem;" onclick="UI.viewFranchiseDetails('${item.id}')">Profile</button>
+                <button class="btn-outline" style="padding: 5px 12px; font-size:0.75rem;" onclick="UI.openEditModal('${item.id}')">Edit</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      this.renderPaginationUI('franchise-pagination', filter, pages, total);
+    });
+  },
+
+  renderFranchiseDetails: function() {
+    LearnovaCRMClient.getFranchise(this.state.selectedFranchiseId).then(item => {
+      // Profile Info
+      document.getElementById('detail-owner-initials').textContent = item.ownerName ? item.ownerName.split(' ').map(n => n[0]).join('') : 'LA';
+      document.getElementById('detail-owner-name').textContent = `Owner: ${item.ownerName}`;
+      document.getElementById('detail-company-name').textContent = item.companyName;
+      document.getElementById('detail-owner-location').textContent = `${item.location}, India`;
+      
+      const badge = document.getElementById('detail-status-badge');
+      badge.className = `status-badge ${item.status}`;
+      badge.textContent = item.status.toUpperCase();
+
+      document.getElementById('detail-val-email').textContent = item.email;
+      document.getElementById('detail-val-phone').textContent = item.phone;
+      document.getElementById('detail-val-branch').textContent = item.branch ? item.branch.name : 'TBD';
+      document.getElementById('detail-val-id').textContent = item.id;
+
+      // Onboarding progress
+      document.getElementById('detail-training-percent').textContent = `${item.training.progress}%`;
+      document.getElementById('detail-training-bar-fill').style.width = `${item.training.progress}%`;
+      
+      document.getElementById('detail-training-checklist').innerHTML = item.training.modules.map(mod => `
+        <div class="training-check-item ${mod.completed ? 'completed' : ''}">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            ${mod.completed 
+              ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>'
+              : '<circle cx="12" cy="12" r="10"></circle>'}
+          </svg>
+          <span>${mod.name}</span>
+        </div>
+      `).join('');
+
+      // Subtab: Overview (Profile Info Grid)
+      document.getElementById('ov-franchise-name').textContent = item.companyName;
+      document.getElementById('ov-owner-name').textContent = item.ownerName;
+      document.getElementById('ov-branch-name').textContent = item.branch ? item.branch.name : 'TBD';
+      document.getElementById('ov-city').textContent = item.location;
+      document.getElementById('ov-phone').textContent = item.phone;
+      document.getElementById('ov-email').textContent = item.email;
+      document.getElementById('ov-status').textContent = item.status.charAt(0).toUpperCase() + item.status.slice(1);
+      document.getElementById('ov-agreement-status').textContent = item.agreementStatus || (item.agreement ? 'Signed' : 'Not Signed');
+      document.getElementById('ov-payment-status').textContent = item.paymentStatus || 'Up to Date';
+      document.getElementById('ov-students-count').textContent = item.studentsCount || (item.branch ? `${item.branch.students} (Sample)` : '0 (Sample)');
+      document.getElementById('ov-courses-offered').textContent = item.coursesOffered ? item.coursesOffered.join(', ') : 'TBD';
+
+      // Subtab: Branch Information
+      document.getElementById('br-branch-name').textContent = item.branch ? item.branch.name : 'TBD';
+      document.getElementById('br-branch-manager').textContent = item.branch ? item.branch.manager : 'TBD';
+      document.getElementById('br-branch-address').textContent = item.branch ? item.branch.address : 'TBD';
+      document.getElementById('br-branch-city').textContent = item.location;
+      document.getElementById('br-branch-capacity').textContent = item.branch ? `${item.branch.capacity} Students` : '200 Students';
+      document.getElementById('br-branch-students').textContent = item.branch ? `${item.branch.students} Students` : '0 Students';
+      document.getElementById('br-branch-opening').textContent = item.branch ? item.branch.openingDate : 'TBD';
+      document.getElementById('br-branch-status').textContent = item.branch ? item.branch.status.toUpperCase() : 'TBD';
+      document.getElementById('br-branch-courses').textContent = item.coursesOffered ? item.coursesOffered.join(', ') : 'TBD';
+
+      // Subtab: Agreement
+      if (item.agreement) {
+        const agBadge = document.getElementById('ag-status-badge');
+        agBadge.className = `status-badge ${item.agreement.status}`;
+        agBadge.textContent = item.agreement.status.toUpperCase();
+        
+        document.getElementById('ag-number').textContent = item.agreement.id.toUpperCase();
+        document.getElementById('ag-signed-date').textContent = item.agreement.signedDate;
+        document.getElementById('ag-expiry-date').textContent = item.agreement.expiryDate;
+        document.getElementById('ag-signature-status').textContent = item.agreement.status === 'signed' 
+          ? `Countersigned by ${item.branch ? item.branch.manager : item.ownerName}` 
+          : 'Pending Digital Signature';
+        document.getElementById('ag-renewal-status').textContent = item.agreement.status === 'signed' 
+          ? 'Eligible for automatic 5-year renewal' 
+          : 'Under review';
+
+        const drawingArea = document.getElementById('ag-signing-container');
+        if (item.agreement.status !== 'signed') {
+          drawingArea.style.display = 'block';
+          this.clearSignatureCanvas();
+        } else {
+          drawingArea.style.display = 'none';
+        }
+      }
+
+      // Subtab: Payments Timeline
+      const timeline = document.getElementById('payments-timeline-container');
+      if (timeline) {
+        document.getElementById('pay-franchise-fee').textContent = '₹4,50,000';
+        document.getElementById('pay-royalty-status').textContent = item.paymentStatus || 'Up to Date';
+        
+        const itemPayments = MockCRMDatabase.payments.filter(p => p.franchiseName === item.companyName);
+        const lastPaymentVal = itemPayments.length > 0 ? itemPayments[0].amount : '₹0';
+        document.getElementById('pay-last-payment').textContent = lastPaymentVal;
+        document.getElementById('pay-next-due').textContent = '2026-08-01';
+
+        if (itemPayments.length === 0) {
+          timeline.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted); padding:16px;">No registered invoices or payments for this franchise.</div>';
+        } else {
+          timeline.innerHTML = itemPayments.map(pay => `
+            <div class="payment-step ${pay.status}">
+              <div class="payment-indicator"></div>
+              <div class="payment-step-info">
+                <div>
+                  <div class="payment-step-name">${pay.invoiceNum.startsWith('INV-ROY') ? 'Monthly Gross Royalty Fees' : 'Initial Franchise License Fee'}</div>
+                  <div class="payment-step-date">Transaction Date: ${pay.date} &bull; <span class="status-badge ${pay.status}">${pay.status}</span></div>
+                </div>
+                <div class="payment-step-amount" style="font-weight:700; color:var(--text-primary);">${pay.amount}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Subtab: Training
+      document.getElementById('trn-staff-status').textContent = item.training.progress === 100 
+        ? 'Completed - 4 Coaches Certified' 
+        : `In Progress (${item.training.progress}% completed)`;
+      document.getElementById('trn-trainer-cert').textContent = item.training.progress === 100 
+        ? 'Level 3 Master Coach Audit Cleared' 
+        : 'Level 1/2 Audits Cleared (Master Audit Pending)';
+      document.getElementById('trn-ops-readiness').textContent = item.training.progress === 100 
+        ? 'Ready for Class Operations (100% compliance score)' 
+        : 'Pending final facility and lab hardware setup clearance';
+
+      // Subtab: Students (Active Courses Running)
+      document.getElementById('std-total-students').textContent = item.studentsCount || (item.branch ? `${item.branch.students} (Sample)` : '0 (Sample)');
+      document.getElementById('std-active-students').textContent = item.branch ? `${item.branch.students} Active Students` : '0 Active Students';
+      document.getElementById('std-new-admissions').textContent = item.branch && item.branch.students > 0 ? '14 Students' : '0 Students';
+      document.getElementById('std-attendance').textContent = item.branch && item.branch.students > 0 ? '96.2%' : 'N/A';
+
+      const coursesRunningTbody = document.getElementById('ov-courses-running-tbody');
+      if (coursesRunningTbody) {
+        if (!item.branch || item.branch.students === 0) {
+          coursesRunningTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted); font-size:0.75rem;">No active running classes.</td></tr>';
+        } else {
+          const sampleCourses = [
+            { name: 'Python Programming', enrolled: 45, trainer: 'Vijay Goel', category: 'programming' },
+            { name: 'Robotics', enrolled: 38, trainer: 'Aishwarya R.', category: 'robotics' },
+            { name: 'Artificial Intelligence', enrolled: 22, trainer: 'Vijay Goel', category: 'programming' },
+            { name: 'AR/VR', enrolled: 15, trainer: 'Aishwarya R.', category: 'robotics' }
+          ];
+          coursesRunningTbody.innerHTML = sampleCourses.map(c => `
+            <tr>
+              <td><div style="font-weight:600; color:var(--text-primary);">${c.name}</div></td>
+              <td>${c.enrolled} Students</td>
+              <td>${c.trainer}</td>
+              <td><span class="status-badge ${c.category}">${c.category}</span></td>
+            </tr>
+          `).join('');
+        }
+      }
+
+      // Subtab: Documents Attachment Grid
+      const docsGrid = document.getElementById('documents-grid-container');
+      if (docsGrid) {
+        const attachedDocs = MockCRMDatabase.documents;
+        docsGrid.innerHTML = attachedDocs.map(doc => `
+          <div class="document-card">
+            <div class="doc-info">
+              <div class="doc-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+              </div>
+              <div class="doc-meta">
+                <span class="doc-name" style="font-size:0.75rem; font-weight:600;">${doc.name}</span>
+                <span class="doc-size" style="font-size:0.65rem;">${doc.size}</span>
+              </div>
+            </div>
+            <button class="btn-outline btn-primary" style="padding:4px 8px; font-size:0.7rem;" onclick="UI.simulateDownload('${doc.name}')">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // Subtab: Activity Timeline
+      const timelineContainer = document.getElementById('timeline-events-container');
+      if (timelineContainer) {
+        const events = [
+          { text: 'Student admissions started at Anna Nagar Branch.', time: '2024-05-01', type: 'students' },
+          { text: 'Branch activated - Anna Nagar Center launched.', time: '2024-04-15', type: 'launch' },
+          { text: 'Onboarding training modules successfully completed.', time: '2024-04-10', type: 'training' },
+          { text: 'Initial Franchise Fee payment of ₹4,50,000 received.', time: '2024-03-16', type: 'payment' },
+          { text: 'Master Franchise Agreement countersigned.', time: '2024-03-15', type: 'agreement' },
+          { text: 'Franchise enquiry received from Chennai territory.', time: '2024-02-15', type: 'enquiry' }
+        ];
+        timelineContainer.innerHTML = events.map(ev => `
+          <div class="activity-feed-item ${ev.type}">
+            <div class="activity-dot"></div>
+            <div style="flex:1;">
+              <span class="activity-feed-text" style="font-weight:600; color:var(--text-main); font-size:0.75rem; display:block;">${ev.text}</span>
+              <span class="activity-feed-time" style="font-size:0.65rem; color:var(--text-muted);">${ev.time}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      this.renderNotesList(item.notes);
+    });
+  },
+
+  renderNotesList: function(notes) {
+    const listEl = document.getElementById('detail-notes-list');
+    if (!listEl) return;
+    
+    if (notes.length === 0) {
+      listEl.innerHTML = '<div style="font-size:0.8rem; text-align:center; padding:16px; color:var(--text-muted);">No logs yet. Write a memo log below.</div>';
+      return;
+    }
+
+    listEl.innerHTML = notes.map(n => `
+      <div class="note-item">
+        <div class="note-header">
+          <span class="note-author">${n.author}</span>
+          <span class="note-date">${n.date}</span>
+        </div>
+        <div class="note-body">${n.body}</div>
+        <button class="delete-note-btn" onclick="UI.deleteNote('${n.id}')" title="Delete Note">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      </div>
+    `).join('');
+  },
+
+  renderBranchesTable: function() {
+    const filter = this.state.branches;
+    LearnovaCRMClient.getBranches(filter.query, filter.status).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const tbody = document.getElementById('branches-table-body');
+      if (!tbody) return;
+
+      if (paginated.length === 0) {
+        tbody.innerHTML = this.getEmptyStateHtml('No active branches found.', 'Verify search terms or active status filters.');
+        this.renderPaginationUI('branches-pagination', filter, pages, total);
+        return;
+      }
+
+      tbody.innerHTML = paginated.map(item => `
+        <tr>
+          <td><div style="font-weight:600; color:var(--text-primary);">${item.name}</div><div class="table-meta-sub">ID: ${item.id}</div></td>
+          <td>${item.manager}</td>
+          <td><div style="font-size:0.8rem; max-width:240px; word-wrap:break-word;">${item.address}</div></td>
+          <td><span class="status-badge ${item.status}">${item.status}</span></td>
+          <td><div style="font-weight:600; color:var(--text-primary);">${item.students}</div><div class="table-meta-sub">Enrolled Students</div></td>
+          <td><div style="font-weight:600; color:var(--text-primary);">${item.staffCount}</div><div class="table-meta-sub">Educators</div></td>
+          <td><div style="font-weight:700; color:var(--primary-brand);">${item.revenue}</div><div class="table-meta-sub">Monthly Gross</div></td>
+        </tr>
+      `).join('');
+
+      this.renderPaginationUI('branches-pagination', filter, pages, total);
+    });
+  },
+
+  renderStudentsTable: function() {
+    const filter = this.state.students;
+    LearnovaCRMClient.getStudents(filter.query, filter.branch, filter.course).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const tbody = document.getElementById('students-table-body');
+      if (!tbody) return;
+
+      if (paginated.length === 0) {
+        tbody.innerHTML = this.getEmptyStateHtml('No student records match filters.', 'Change center or curriculum query parameters.');
+        this.renderPaginationUI('students-pagination', filter, pages, total);
+        return;
+      }
+
+      tbody.innerHTML = paginated.map((item, idx) => {
+        const initials = item.name.split(' ').map(n => n[0]).join('');
+        const colorIdx = ((idx + 2) % 6) + 1;
+        return `
+          <tr>
+            <td>
+              <div class="table-avatar-cell">
+                <div class="table-avatar color-${colorIdx}">${initials}</div>
+                <div>
+                  <div style="font-weight:600; color:var(--text-main);">${item.name}</div>
+                  <div class="table-meta-sub">UUID: ${item.id}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight:500; color:var(--text-main);">${item.parentName}</div>
+              <div class="table-meta-sub">${item.email}</div>
+            </td>
+            <td><span style="font-weight:500;">${item.branch}</span></td>
+            <td><div style="font-weight:600; color:var(--indigo);">${item.course}</div></td>
+            <td><span class="status-badge ${item.status}">${item.status}</span></td>
+            <td>${item.date}</td>
+          </tr>
+        `;
+      }).join('');
+
+      this.renderPaginationUI('students-pagination', filter, pages, total);
+    });
+  },
+
+  renderCoursesGrid: function() {
+    const filter = this.state.courses;
+    LearnovaCRMClient.getCourses(filter.query, filter.category).then(list => {
+      const wrapper = document.getElementById('courses-grid-container');
+      if (!wrapper) return;
+
+      if (list.length === 0) {
+        wrapper.innerHTML = `<div style="grid-column:span 4; text-align:center; padding:48px; color:var(--text-muted);">No matching curriculum courses found.</div>`;
+        return;
+      }
+
+      wrapper.innerHTML = list.map(c => `
+        <div class="course-card ${c.category}">
+          <div class="course-category">${c.category}</div>
+          <h3 class="course-name">${c.name}</h3>
+          <div style="font-size:0.75rem; color:var(--text-secondary); display:flex; flex-direction:column; gap:4px;">
+            <div><b>Target Age:</b> ${c.ageGroup}</div>
+            <div><b>Course Duration:</b> ${c.duration}</div>
+          </div>
+          <div class="course-meta-row">
+            <div>
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Enrollment</div>
+              <div style="font-weight:700; color:var(--text-primary);">${c.enrolled} learners</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Standard Price</div>
+              <span class="course-price">${c.price}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+  },
+
+  renderStaffTable: function() {
+    const filter = this.state.staff;
+    LearnovaCRMClient.getStaff(filter.query, filter.branch).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const tbody = document.getElementById('staff-table-body');
+      if (!tbody) return;
+
+      if (paginated.length === 0) {
+        tbody.innerHTML = this.getEmptyStateHtml('No staff records found.', 'Verify branch center filters or name query.');
+        this.renderPaginationUI('staff-pagination', filter, pages, total);
+        return;
+      }
+
+      tbody.innerHTML = paginated.map((item, idx) => {
+        const initials = item.name.split(' ').map(n => n[0]).join('');
+        const colorIdx = ((idx + 4) % 6) + 1;
+        return `
+          <tr>
+            <td>
+              <div class="table-avatar-cell">
+                <div class="table-avatar color-${colorIdx}">${initials}</div>
+                <div>
+                  <div style="font-weight:600; color:var(--text-main);">${item.name}</div>
+                  <div class="table-meta-sub">ID: ${item.id}</div>
+                </div>
+              </div>
+            </td>
+            <td><div style="font-weight:500; color:var(--primary);">${item.role}</div></td>
+            <td><span style="font-weight:500;">${item.branch}</span></td>
+            <td><div style="font-size:0.78rem; font-weight:600; color:var(--indigo);">${item.certLevel}</div></td>
+            <td>${item.phone}</td>
+            <td><span class="status-badge ${item.status}">${item.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      this.renderPaginationUI('staff-pagination', filter, pages, total);
+    });
+  },
+
+  renderPaymentsTable: function() {
+    const filter = this.state.payments;
+    LearnovaCRMClient.getPayments(filter.query, filter.status).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const tbody = document.getElementById('payments-table-body');
+      if (!tbody) return;
+
+      if (paginated.length === 0) {
+        tbody.innerHTML = this.getEmptyStateHtml('No royalty invoices logged.', 'Verify invoice code search query.');
+        this.renderPaginationUI('payments-pagination', filter, pages, total);
+        return;
+      }
+
+      tbody.innerHTML = paginated.map(item => `
+        <tr>
+          <td><div style="font-weight:700; color:var(--text-primary);">${item.invoiceNum}</div></td>
+          <td><div style="font-weight:600; color:var(--text-primary);">${item.franchiseName}</div></td>
+          <td><div style="font-weight:700; color:var(--primary-brand);">${item.amount}</div></td>
+          <td>${item.date}</td>
+          <td><span class="status-badge ${item.status}">${item.status}</span></td>
+          <td>
+            <div class="action-cell">
+              ${item.status !== 'paid' 
+                ? `<button class="btn-primary" style="padding: 4px 8px; font-size:0.75rem;" onclick="UI.triggerMarkInvoicePaid('${item.id}')">Collect Wire</button>` 
+                : `<button class="btn-outline" style="padding: 4px 8px; font-size:0.75rem;" disabled>Settled</button>`
+              }
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      this.renderPaginationUI('payments-pagination', filter, pages, total);
+    });
+  },
+
+  renderAgreementsTable: function() {
+    const filter = this.state.agreements;
+    LearnovaCRMClient.getAgreements(filter.query, filter.status).then(list => {
+      const total = list.length;
+      const pages = Math.max(1, Math.ceil(total / filter.limit));
+      const start = (filter.page - 1) * filter.limit;
+      const paginated = list.slice(start, start + filter.limit);
+
+      const container = document.getElementById('agreements-list-container');
+      if (!container) return;
+
+      if (paginated.length === 0) {
+        container.innerHTML = this.getEmptyStateHtml('No contract agreements matched.', 'Adjust status filters.');
+        this.renderPaginationUI('agreements-pagination', filter, pages, total);
+        return;
+      }
+
+      container.innerHTML = paginated.map(item => `
+        <div class="agreement-card-item">
+          <div class="ag-card-left">
+            <div class="ag-card-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            </div>
+            <div class="ag-card-details">
+              <span class="ag-card-name">${item.title}</span>
+              <span class="table-meta-sub">Franchisee Academy: <b>${item.franchisee}</b> &bull; Expiration: ${item.expiryDate}</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <span class="status-badge ${item.status}">${item.status === 'review' ? 'Under Review' : item.status}</span>
+            <button class="btn-outline" onclick="UI.simulateDownload('${item.documentUrl}')">Download MFA File</button>
+          </div>
+        </div>
+      `).join('');
+
+      this.renderPaginationUI('agreements-pagination', filter, pages, total);
+    });
+  },
+
+  renderDocumentsGrid: function() {
+    const filter = this.state.documents;
+    LearnovaCRMClient.getDocuments(filter.query, filter.category).then(list => {
+      const container = document.getElementById('documents-manager-grid');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div style="grid-column:span 4; text-align:center; padding:48px; color:var(--text-muted);">No folder items matched search guidelines.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(doc => `
+        <div class="doc-file-card ${doc.type}">
+          <div class="doc-file-top">
+            <div class="doc-file-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            </div>
+            <div class="doc-file-info">
+              <span class="doc-file-name" title="${doc.name}">${doc.name}</span>
+              <span class="doc-file-size">${doc.size}</span>
+            </div>
+          </div>
+          <div class="doc-file-actions">
+            <span class="doc-file-category">${doc.category === 'brand' ? 'Brand Kit' : doc.category === 'curriculum' ? 'Curriculum Decks' : doc.category === 'marketing' ? 'Marketing' : doc.category === 'legal' ? 'Legal FDD' : 'Operations'}</span>
+            <button class="btn-icon-only" onclick="UI.simulateDownload('${doc.name}')" title="Download Document Attachment">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    });
+  },
+
+  renderReportsView: function() {
+    LearnovaCRMClient.getReports().then(rep => {
+      const kpiContainer = document.getElementById('reports-kpi-grid');
+      if (kpiContainer) {
+        kpiContainer.innerHTML = rep.kpis.map(k => `
+          <div class="report-kpi-card">
+            <span class="kpi-title">${k.name}</span>
+            <span class="kpi-val">${k.value}</span>
+            <span class="kpi-growth">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="3" fill="none"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              ${k.growth} vs target Q2
+            </span>
+          </div>
+        `).join('');
+      }
+
+      const tbody = document.getElementById('reports-trends-tbody');
+      if (tbody) {
+        tbody.innerHTML = rep.trends.map(tr => `
+          <tr>
+            <td><div style="font-weight:600; color:var(--text-primary);">${tr.month}</div></td>
+            <td>${tr.enrollment} Learners</td>
+            <td>${tr.activeBranches} Center Locations</td>
+            <td><div style="font-weight:700; color:var(--primary-brand);">${tr.grossRevenue}</div></td>
+          </tr>
+        `).join('');
+      }
+    });
+  },
+
+  renderSettingsView: function() {
+    // general active defaults
+  },
+
+  renderTasksList: function() {
+    const listEl = document.getElementById('dashboard-task-list');
+    if (!listEl) return;
+
+    if (this.state.tasks.length === 0) {
+      listEl.innerHTML = '<div style="font-size:0.75rem; text-align:center; padding:16px; color:var(--text-muted);">No checklist tasks configured.</div>';
+      return;
+    }
+
+    listEl.innerHTML = this.state.tasks.map(t => `
+      <div class="task-item" style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid #f1f5f9; border-radius:8px; background-color:#ffffff; margin-bottom:8px; transition:all var(--transition-fast);">
+        <label class="checkbox-custom-container" style="margin: 0;">
+          <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="UI.toggleTaskState('${t.id}')">
+          <div class="checkbox-visual-box"></div>
+          <span class="checkbox-text-label" style="font-size:0.78rem; font-weight:500;">${t.label}</span>
+        </label>
+        <button class="delete-task-btn" onclick="UI.deleteTaskItem('${t.id}')" style="background:none; border:none; cursor:pointer; color:var(--text-muted); display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:4px; transition:all var(--transition-fast);">
+          <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      </div>
+    `).join('');
+  },
+
+  renderFollowUpsList: function() {
+    const container = document.getElementById('dashboard-followups-list');
+    if (!container) return;
+
+    const followups = [
+      { title: 'Discovery Call: Aditya Verma', subtitle: 'Chennai prospect query intake', time: '4:30 PM', date: 'Today', type: 'lead' },
+      { title: 'FDD Review: Priya Sharma', subtitle: 'Coimbatore compliance review session', time: '10:00 AM', date: 'Tomorrow', type: 'compliance' },
+      { title: 'Site Inspection: Rajesh Patel', subtitle: 'Madurai layout walkthrough', time: '11:30 AM', date: 'Jul 01', type: 'legal' },
+      { title: 'Marketing Launch: Venkatesh P.', subtitle: 'Banjara Hills camp setup', time: '2:00 PM', date: 'Jul 03', type: 'lead' }
+    ];
+
+    container.innerHTML = followups.map(f => {
+      const iconSvg = f.type === 'lead'
+        ? `<svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`
+        : f.type === 'compliance'
+        ? `<svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+        : `<svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`;
+
+      return `
+        <div class="followup-item ${f.type}">
+          <div class="followup-left">
+            <div class="followup-icon">${iconSvg}</div>
+            <div class="followup-details">
+              <span class="followup-title">${f.title}</span>
+              <span class="followup-sub">${f.subtitle}</span>
+            </div>
+          </div>
+          <div class="followup-right">
+            <span class="followup-time">${f.time}</span>
+            <div class="followup-date">${f.date}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  },
+
+  renderRecentActivityFeed: function() {
+    const container = document.getElementById('dashboard-activity-feed');
+    if (!container) return;
+
+    const logs = [
+      { text: 'Srinivasan R. updated curriculum mappings for Anna Nagar Branch.', time: '3 mins ago', type: 'compliance' },
+      { text: 'Royalty Invoice <b>INV-ROY-044</b> flagged as OVERDUE.', time: '1 hour ago', type: 'alert' },
+      { text: 'Prospect <b>Karthik Subramanian</b> progressed to Management Review stage.', time: '4 hours ago', type: 'lead' },
+      { text: 'Initial lab safety compliance audit cleared at Banjara Hills Branch.', time: '1 day ago', type: 'finance' }
+    ];
+
+    container.innerHTML = logs.map(l => `
+      <div class="activity-feed-item ${l.type}">
+        <div class="activity-dot"></div>
+        <span class="activity-feed-text">${l.text}</span>
+        <span class="activity-feed-time">${l.time}</span>
+      </div>
+    `).join('');
+  },
+
+  renderNotificationsList: function() {
+    // Dropdown Alerts Feed Render
+    const list = document.getElementById('notification-dropdown-list');
+    if (!list) return;
+
+    list.innerHTML = this.state.notifications.map(n => `
+      <div class="noti-drop-item" onclick="UI.navigateTo('dashboard')">
+        <div class="noti-drop-dot"></div>
+        <div>
+          <span class="noti-drop-text">${n.text}</span>
+          <span class="noti-drop-time">${n.time}</span>
+        </div>
+      </div>
+    `).join('');
+
+    const unreadCount = this.state.notifications.filter(n => n.unread).length;
+    const badge = document.getElementById('header-notification-badge');
+    if (badge) badge.style.display = unreadCount > 0 ? 'block' : 'none';
+  },
+
+  toggleNotificationDropdown: function(e) {
+    e.stopPropagation();
+    const panel = document.getElementById('notification-dropdown-panel');
+    if (panel) panel.classList.toggle('active');
+  },
+
+  toggleProfileDropdown: function(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('profile-dropdown-menu');
+    if (menu) menu.classList.toggle('active');
+  },
+
+  clearUnreadNotifications: function(e) {
+    if (e) e.preventDefault();
+    this.state.notifications.forEach(n => n.unread = false);
+    this.renderNotificationsList();
+    this.showToast('All system logs marked as read.', 'info');
+  },
+
+  initClock: function() {
+    const clockEl = document.getElementById('header-system-time');
+    const update = () => {
+      const now = new Date();
+      const options = { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+      clockEl.querySelector('span').innerText = now.toLocaleDateString('en-US', options);
+    };
+    update();
+    setInterval(update, 30000);
+  },
+
+  closeMobileSidebar: function() {
+    const sidebar = document.querySelector('aside.sidebar');
+    const overlay = document.getElementById('sidebar-mobile-overlay');
+    if (sidebar) sidebar.classList.remove('mobile-active');
+    if (overlay) overlay.classList.remove('active');
+  },
+
+  initSidebar: function() {
+    const sidebar = document.querySelector('aside.sidebar');
+    const toggle = document.getElementById('sidebar-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+      });
+    }
+
+    const mobileToggle = document.getElementById('mobile-sidebar-toggle');
+    const overlay = document.getElementById('sidebar-mobile-overlay');
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        sidebar.classList.add('mobile-active');
+        if (overlay) overlay.classList.add('active');
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener('click', () => {
+        this.closeMobileSidebar();
+      });
+    }
+
+    document.querySelectorAll('.sidebar-nav .nav-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const view = item.getAttribute('data-view');
+        this.navigateTo(view);
+      });
+    });
+  },
+
+  initGlobalSearch: function() {
+    const mainInput = document.getElementById('franchise-search');
+    if (mainInput) {
+      mainInput.addEventListener('input', (e) => {
+        const q = e.target.value;
+        const view = this.state.activeView;
+        if (this.state.hasOwnProperty(view)) {
+          this.state[view].query = q;
+          this.state[view].page = 1;
+          this.renderViewData(view);
+        }
+      });
+    }
+  },
+
+  syncFilterControls: function(viewId) {
+    const searchInput = document.getElementById('franchise-search');
+    const statusSelect = document.getElementById('franchise-status-filter');
+    const controlsContainer = document.querySelector('.list-filter-bar');
+
+    if (!controlsContainer) return;
+
+    const filterableViews = ['franchises', 'branches', 'students', 'staff', 'payments', 'agreements', 'documents', 'courses'];
+    
+    if (filterableViews.includes(viewId)) {
+      controlsContainer.style.display = 'flex';
+      
+      if (searchInput && this.state[viewId]) searchInput.value = this.state[viewId].query || '';
+      
+      if (statusSelect) {
+        statusSelect.style.display = 'block';
+        statusSelect.innerHTML = '';
+        
+        if (viewId === 'franchises' || viewId === 'branches') {
+          statusSelect.innerHTML = `
+            <option value="all">Status: All</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending Setup</option>
+            <option value="suspended">Suspended</option>
+          `;
+          statusSelect.value = this.state[viewId].status;
+        } else if (viewId === 'students' || viewId === 'staff') {
+          statusSelect.innerHTML = `
+            <option value="all">Status: All</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          `;
+          statusSelect.value = this.state[viewId].status || 'all';
+        } else if (viewId === 'payments') {
+          statusSelect.innerHTML = `
+            <option value="all">Status: All</option>
+            <option value="paid">Paid</option>
+            <option value="unpaid">Unpaid</option>
+            <option value="overdue">Overdue</option>
+          `;
+          statusSelect.value = this.state[viewId].status;
+        } else if (viewId === 'agreements') {
+          statusSelect.innerHTML = `
+            <option value="all">Status: All</option>
+            <option value="signed">Signed</option>
+            <option value="review">Under Review</option>
+            <option value="pending">Pending Signature</option>
+          `;
+          statusSelect.value = this.state[viewId].status;
+        } else if (viewId === 'documents') {
+          statusSelect.innerHTML = `
+            <option value="all">Category: All</option>
+            <option value="brand">Brand Guidelines</option>
+            <option value="curriculum">Curriculum Decks</option>
+            <option value="legal">Legal FDDs</option>
+            <option value="marketing">Marketing Assets</option>
+            <option value="operational">Operational Guides</option>
+          `;
+          statusSelect.value = this.state[viewId].category;
+        } else if (viewId === 'courses') {
+          statusSelect.innerHTML = `
+            <option value="all">Category: All</option>
+            <option value="programming">Programming</option>
+            <option value="robotics">Robotics</option>
+          `;
+          statusSelect.value = this.state[viewId].category;
+        }
+      }
+    } else {
+      controlsContainer.style.display = 'none';
+    }
+  },
+
+  handleCustomFilterSelect: function() {
+    const view = this.state.activeView;
+    const select = document.getElementById('franchise-status-filter');
+    if (!select || !this.state[view]) return;
+
+    if (view === 'documents' || view === 'courses') {
+      this.state[view].category = select.value;
+    } else {
+      this.state[view].status = select.value;
+    }
+    this.state[view].page = 1;
+    this.renderViewData(view);
+  },
+
+  initDetailTabs: function() {
+    document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.getAttribute('data-subtab');
+        this.state.activeDetailSubTab = sub;
+        
+        document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.detail-tab-pane').forEach(pane => {
+          if (pane.id === `detail-pane-${sub}`) pane.classList.add('active');
+          else pane.classList.remove('active');
+        });
+
+        if (sub === 'agreements') {
+          this.resizeSigCanvas();
+        }
+      });
+    });
+  },
+
+  initSettingsTabs: function() {
+    document.querySelectorAll('.settings-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sub = btn.getAttribute('data-settab');
+        this.state.activeSettingsTab = sub;
+
+        document.querySelectorAll('.settings-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.settings-pane').forEach(pane => {
+          if (pane.id === `settings-pane-${sub}`) pane.classList.add('active');
+          else pane.classList.remove('active');
+        });
+      });
+    });
+  },
+
+  initChecklist: function() {
+    const input = document.getElementById('new-task-input');
+    const addBtn = document.getElementById('btn-add-task');
+
+    if (input && addBtn) {
+      const addTask = () => {
+        const txt = input.value.trim();
+        if (!txt) return;
+
+        this.state.tasks.push({
+          id: 't-' + Date.now(),
+          label: txt,
+          completed: false
+        });
+        input.value = '';
+        this.renderTasksList();
+        this.showToast('Action item appended successfully.', 'success');
+      };
+
+      addBtn.addEventListener('click', addTask);
+      input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') addTask();
+      });
+    }
+  },
+
+  toggleTaskState: function(id) {
+    const t = this.state.tasks.find(tk => tk.id === id);
+    if (t) {
+      t.completed = !t.completed;
+      this.renderTasksList();
+    }
+  },
+
+  deleteTaskItem: function(id) {
+    const idx = this.state.tasks.findIndex(tk => tk.id === id);
+    if (idx !== -1) {
+      this.state.tasks.splice(idx, 1);
+      this.renderTasksList();
+      this.showToast('Action item deleted.', 'info');
+    }
+  },
+
+  signatureCanvas: null,
+  signatureCtx: null,
+  isDrawingSig: false,
+
+  initSignaturePad: function() {
+    this.signatureCanvas = document.getElementById('signature-canvas');
+    if (!this.signatureCanvas) return;
+    this.signatureCtx = this.signatureCanvas.getContext('2d');
+
+    this.resizeSigCanvas();
+
+    const getCoords = (e) => {
+      const rect = this.signatureCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX || e.touches[0].clientX) - rect.left,
+        y: (e.clientY || e.touches[0].clientY) - rect.top
+      };
+    };
+
+    const startDraw = (e) => {
+      e.preventDefault();
+      this.isDrawingSig = true;
+      const coords = getCoords(e);
+      this.signatureCtx.beginPath();
+      this.signatureCtx.moveTo(coords.x, coords.y);
+      
+      const placeholder = document.getElementById('signature-placeholder');
+      if (placeholder) placeholder.style.display = 'none';
+    };
+
+    const draw = (e) => {
+      if (!this.isDrawingSig) return;
+      e.preventDefault();
+      const coords = getCoords(e);
+      this.signatureCtx.lineTo(coords.x, coords.y);
+      this.signatureCtx.stroke();
+    };
+
+    const stopDraw = () => {
+      this.isDrawingSig = false;
+    };
+
+    this.signatureCanvas.addEventListener('mousedown', startDraw);
+    this.signatureCanvas.addEventListener('mousemove', draw);
+    this.signatureCanvas.addEventListener('mouseup', stopDraw);
+    this.signatureCanvas.addEventListener('mouseout', stopDraw);
+
+    this.signatureCanvas.addEventListener('touchstart', startDraw);
+    this.signatureCanvas.addEventListener('touchmove', draw);
+    this.signatureCanvas.addEventListener('touchend', stopDraw);
+  },
+
+  resizeSigCanvas: function() {
+    if (!this.signatureCanvas) return;
+    const parentRect = this.signatureCanvas.parentNode.getBoundingClientRect();
+    this.signatureCanvas.width = parentRect.width;
+    this.signatureCanvas.height = 100;
+
+    this.signatureCtx.strokeStyle = '#1e3a8a';
+    this.signatureCtx.lineWidth = 2.5;
+    this.signatureCtx.lineCap = 'round';
+    this.signatureCtx.lineJoin = 'round';
+  },
+
+  clearSignatureCanvas: function() {
+    if (!this.signatureCanvas) return;
+    this.signatureCtx.clearRect(0, 0, this.signatureCanvas.width, this.signatureCanvas.height);
+    const placeholder = document.getElementById('signature-placeholder');
+    if (placeholder) placeholder.style.display = 'block';
+  },
+
+  submitAgreement: function() {
+    this.showConfirm(
+      'Execute Legal Agreement',
+      'By executing, you officially countersign this Master Franchise Agreement. This transition status indicators to Active.',
+      () => {
+        this.showSpinner();
+        LearnovaCRMClient.signAgreement(this.state.selectedFranchiseId).then(() => {
+          this.state.notifications.unshift({
+            id: 'n-' + Date.now(),
+            text: `<b>Contract Executed:</b> Chennai Franchise Partner signed core master contract.`,
+            time: 'Just now',
+            unread: true
+          });
+          
+          this.showToast('Master Agreement executed successfully!', 'success');
+          this.renderFranchiseDetails();
+          this.hideSpinner();
+        });
+      }
+    );
+  },
+
+  initEditForm: function() {
+    const overlay = document.getElementById('edit-franchise-modal');
+    const closeBtn = document.getElementById('btn-close-modal');
+    const cancelBtn = document.getElementById('btn-cancel-edit');
+    const form = document.getElementById('edit-franchise-form');
+
+    const close = () => overlay.classList.remove('active');
+    closeBtn.addEventListener('click', close);
+    cancelBtn.addEventListener('click', close);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-field-id').value;
+      const data = {
+        companyName: document.getElementById('edit-field-company').value,
+        ownerName: document.getElementById('edit-field-owner').value,
+        status: document.getElementById('edit-field-status').value,
+        email: document.getElementById('edit-field-email').value,
+        phone: document.getElementById('edit-field-phone').value,
+        location: document.getElementById('edit-field-location').value
+      };
+
+      this.showSpinner();
+      LearnovaCRMClient.updateFranchise(id, data).then(() => {
+        close();
+        this.showToast('Academy records updated successfully.', 'success');
+        this.renderViewData(this.state.activeView);
+        this.hideSpinner();
+      });
+    });
+  },
+
+  openEditModal: function(id) {
+    LearnovaCRMClient.getFranchise(id).then(item => {
+      document.getElementById('edit-field-id').value = item.id;
+      document.getElementById('edit-field-company').value = item.companyName;
+      document.getElementById('edit-field-owner').value = item.ownerName;
+      document.getElementById('edit-field-status').value = item.status;
+      document.getElementById('edit-field-email').value = item.email;
+      document.getElementById('edit-field-phone').value = item.phone;
+      document.getElementById('edit-field-location').value = item.location;
+
+      document.getElementById('edit-franchise-modal').classList.add('active');
+    });
+  },
+
+  viewFranchiseDetails: function(id) {
+    this.state.selectedFranchiseId = id;
+    this.state.activeDetailSubTab = 'overview';
+    
+    document.querySelectorAll('.sub-tab-btn').forEach(b => {
+      if (b.getAttribute('data-subtab') === 'overview') b.classList.add('active');
+      else b.classList.remove('active');
+    });
+    
+    document.querySelectorAll('.detail-tab-pane').forEach(pane => {
+      if (pane.id === 'detail-pane-overview') pane.classList.add('active');
+      else pane.classList.remove('active');
+    });
+
+    this.navigateTo('franchise-detail');
+  },
+
+  deleteNote: function(noteId) {
+    this.showConfirm(
+      'Delete Inspection Log Note',
+      'Are you sure you want to remove this inspection log note permanently?',
+      () => {
+        this.showSpinner();
+        LearnovaCRMClient.deleteNote(this.state.selectedFranchiseId, noteId).then(() => {
+          this.showToast('Inspection log note deleted.', 'info');
+          this.renderFranchiseDetails();
+          this.hideSpinner();
+        });
+      }
+    );
+  },
+
+  addNote: function() {
+    const textEl = document.getElementById('new-note-body');
+    const body = textEl.value.trim();
+    if (!body) return;
+
+    this.showSpinner();
+    LearnovaCRMClient.addNote(this.state.selectedFranchiseId, body).then(() => {
+      textEl.value = '';
+      this.showToast('Inspection log note added.', 'success');
+      this.renderFranchiseDetails();
+      this.hideSpinner();
+    });
+  },
+
+  triggerMarkInvoicePaid: function(invoiceId) {
+    const inv = MockCRMDatabase.payments.find(p => p.id === invoiceId);
+    if (!inv) return;
+
+    this.showConfirm(
+      'Verify Bank Wire Payment',
+      `Mark Invoice ${inv.invoiceNum} of value ${inv.amount} as PAID by ${inv.franchiseName}?`,
+      () => {
+        this.showSpinner();
+        setTimeout(() => {
+          inv.status = 'paid';
+          this.showToast(`Invoice ${inv.invoiceNum} marked as Paid.`, 'success');
+          this.renderPaymentsTable();
+          this.hideSpinner();
+        }, 300);
+      }
+    );
+  },
+
+  showToast: function(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = `toast-message ${type}`;
+    toast.innerHTML = `
+      <span>${message}</span>
+      <button class="toast-close-btn" onclick="this.parentNode.remove()">&times;</button>
+    `;
+
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  },
+
+  showSpinner: function() {
+    const s = document.getElementById('global-spinner-overlay');
+    if (s) s.classList.add('active');
+  },
+
+  hideSpinner: function() {
+    const s = document.getElementById('global-spinner-overlay');
+    if (s) s.classList.remove('active');
+  },
+
+  showConfirm: function(title, text, onConfirm) {
+    const overlay = document.getElementById('confirm-dialog-overlay');
+    if (!overlay) return;
+
+    document.getElementById('confirm-box-title').textContent = title;
+    document.getElementById('confirm-box-text').textContent = text;
+    
+    const confirmBtn = document.getElementById('btn-confirm-yes');
+    const newConfirmBtn = confirmBtn.cloneNode(true);
+    confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
+
+    const close = () => overlay.classList.remove('active');
+
+    newConfirmBtn.addEventListener('click', () => {
+      close();
+      onConfirm();
+    });
+
+    document.getElementById('btn-confirm-no').addEventListener('click', close);
+    overlay.classList.add('active');
+  },
+
+  getEmptyStateHtml: function(title, desc) {
+    return `
+      <tr>
+        <td colspan="10">
+          <div class="empty-table-state">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.5" fill="none" style="margin: 0 auto 10px auto;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <div class="empty-state-title">${title}</div>
+            <div class="empty-state-desc">${desc}</div>
+          </div>
+        </td>
+      </tr>
+    `;
+  },
+
+  simulateDownload: function(filename) {
+    this.showToast(`Transferring ${filename} via secure SSL...`, 'info');
+    setTimeout(() => {
+      this.showToast(`Saved ${filename} to local downloads.`, 'success');
+    }, 1200);
+  },
+
+  pipelineDragState: null,
+  
+  handlePipelineDragStart: function(e, fromStage, leadId) {
+    this.pipelineDragState = { fromStage, leadId };
+    e.dataTransfer.setData('text/plain', leadId);
+  },
+
+  handlePipelineDragOver: function(e) {
+    e.preventDefault();
+  },
+
+  handlePipelineDrop: function(e, toStage) {
+    e.preventDefault();
+    if (!this.pipelineDragState) return;
+
+    const { fromStage, leadId } = this.pipelineDragState;
+    if (fromStage === toStage) return;
+
+    const item = MockCRMDatabase.leads.find(l => l.id === leadId);
+    if (item) {
+      item.status = toStage;
+      this.showToast(`Prospect ${item.name} moved to: ${toStage.toUpperCase()}`, 'success');
+      this.renderPipelineView();
+    }
+    this.pipelineDragState = null;
+  },
+
+  testCRMConnection: function() {
+    const hostname = document.getElementById('set-crm-host').value;
+    const apiKey = document.getElementById('set-crm-api').value;
+
+    if (!hostname || !apiKey) {
+      this.showToast('Error: Complete configurations before testing.', 'error');
+      return;
+    }
+
+    this.showSpinner();
+    const statusText = document.getElementById('crm-connection-status');
+    statusText.style.color = 'var(--color-warning)';
+    statusText.textContent = 'Contacting server...';
+
+    setTimeout(() => {
+      statusText.style.color = 'var(--color-success)';
+      statusText.textContent = 'CONNECTED - EspoCRM API mapping succeeded.';
+      this.showToast('API Connection Test successful.', 'success');
+      this.hideSpinner();
+    }, 1500);
+  },
+
+  toggleChartSource: function(source) {
+    this.state.activeChartSource = source;
+    
+    // Toggle active class on buttons
+    document.querySelectorAll('[id^="chart-btn-"]').forEach(btn => {
+      if (btn.id === `chart-btn-${source}`) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    this.renderPerformanceCharts();
+  },
+
+  performanceChartInstance: null,
+
+  renderPerformanceCharts: function() {
+    setTimeout(() => {
+      const canvas = document.getElementById('performanceChart');
+      if (!canvas) return;
+      
+      const ctx = canvas.getContext('2d');
+      const source = this.state.activeChartSource || 'revenue';
+
+      if (this.performanceChartInstance) {
+        this.performanceChartInstance.destroy();
+      }
+
+      let chartConfig = {};
+
+      if (source === 'revenue') {
+        const blueGrad = ctx.createLinearGradient(0, 0, 0, 240);
+        blueGrad.addColorStop(0, 'rgba(37, 99, 235, 0.22)');
+        blueGrad.addColorStop(1, 'rgba(37, 99, 235, 0.00)');
+
+        const indGrad = ctx.createLinearGradient(0, 0, 0, 240);
+        indGrad.addColorStop(0, 'rgba(79, 70, 229, 0.22)');
+        indGrad.addColorStop(1, 'rgba(79, 70, 229, 0.00)');
+
+        chartConfig = {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+              {
+                label: 'Gross Royalty Income (₹)',
+                data: [120000, 150000, 180000, 220000, 250000, 284000],
+                borderColor: '#2563eb',
+                backgroundColor: blueGrad,
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2.5,
+                pointRadius: 4,
+                pointBackgroundColor: '#2563eb',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 1.5
+              },
+              {
+                label: 'Acquisition Pipe Value (₹)',
+                data: [90000, 120000, 150000, 180000, 210000, 240000],
+                borderColor: '#4f46e5',
+                backgroundColor: indGrad,
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2,
+                pointRadius: 4,
+                pointBackgroundColor: '#4f46e5',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 1.5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#475569', boxWidth: 10 }
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                titleFont: { family: 'Inter', size: 12, weight: '700' },
+                bodyFont: { family: 'Inter', size: 11 },
+                cornerRadius: 6
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { grid: { color: '#e2e8f0', borderDash: [3, 3] }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+            }
+          }
+        };
+      } else if (source === 'admissions') {
+        chartConfig = {
+          type: 'bar',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+              {
+                label: 'New Student Registrations',
+                data: [45, 58, 62, 75, 88, 95],
+                backgroundColor: '#10b981',
+                borderRadius: 4
+              },
+              {
+                label: 'Target Admissions',
+                data: [50, 55, 60, 70, 80, 90],
+                backgroundColor: '#bae6fd',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#475569', boxWidth: 10 }
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                titleFont: { family: 'Inter', size: 12, weight: '700' },
+                bodyFont: { family: 'Inter', size: 11 },
+                cornerRadius: 6
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { grid: { color: '#e2e8f0', borderDash: [3, 3] }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+            }
+          }
+        };
+      } else if (source === 'capacity') {
+        chartConfig = {
+          type: 'bar',
+          data: {
+            labels: ['Anna Nagar Branch', 'Gandhipuram Branch', 'Banjara Hills Branch', 'Jayanagar Branch'],
+            datasets: [
+              {
+                label: 'Active Student Count',
+                data: [120, 98, 112, 45],
+                backgroundColor: '#06b6d4',
+                borderRadius: 4
+              },
+              {
+                label: 'Max Design Capacity',
+                data: [200, 150, 150, 100],
+                backgroundColor: '#e2e8f0',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#475569', boxWidth: 10 }
+              },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 10,
+                titleFont: { family: 'Inter', size: 12, weight: '700' },
+                bodyFont: { family: 'Inter', size: 11 },
+                cornerRadius: 6
+              }
+            },
+            scales: {
+              x: { grid: { color: '#e2e8f0', borderDash: [3, 3] }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+            }
+          }
+        };
+      }
+
+      this.performanceChartInstance = new Chart(ctx, chartConfig);
+    }, 50);
+  },
+
+  initSystemTriggers: function() {
+    const statusSelect = document.getElementById('franchise-status-filter');
+    if (statusSelect) {
+      statusSelect.addEventListener('change', () => {
+        this.handleCustomFilterSelect();
+      });
+    }
+  },
+
+  renderPaginationUI: function(elementId, filterState, totalPages, totalItems) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    let viewKey = elementId.replace('-pagination', '');
+    if (viewKey === 'franchise') {
+      viewKey = 'franchises';
+    }
+
+    const currentPage = filterState.page;
+    const startItem = totalItems === 0 ? 0 : (currentPage - 1) * filterState.limit + 1;
+    const endItem = Math.min(currentPage * filterState.limit, totalItems);
+
+    let html = `
+      <div class="pagination-info">
+        Showing <b>${startItem}</b> to <b>${endItem}</b> of <b>${totalItems}</b> entries
+      </div>
+      <div class="pagination-controls">
+        <button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="UI.changePage('${viewKey}', ${currentPage - 1})">
+          Previous
+        </button>
+        <div class="pagination-numbers">
+    `;
+
+    for (let i = 1; i <= totalPages; i++) {
+      html += `
+        <button class="page-num ${i === currentPage ? 'active' : ''}" onclick="UI.changePage('${viewKey}', ${i})">
+          ${i}
+        </button>
+      `;
+    }
+
+    html += `
+        </div>
+        <button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="UI.changePage('${viewKey}', ${currentPage + 1})">
+          Next
+        </button>
+      </div>
+    `;
+
+    el.innerHTML = html;
+  },
+
+  changePage: function(viewKey, pageNum) {
+    if (this.state[viewKey]) {
+      this.state[viewKey].page = pageNum;
+      this.renderViewData(viewKey);
+    }
+  }
+};
+
+// Auto-initialize application on page load
+document.addEventListener('DOMContentLoaded', () => UI.init());
+
