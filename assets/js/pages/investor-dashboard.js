@@ -20,11 +20,11 @@ window.Pages.investorDashboard = function({
   // 1. Dashboard Tab Content
   const renderDashboard = () => {
     // KPI metrics calculations
-    const totalInvestment = "₹1.50 Cr";
+    const totalInvestment = "₹0";
     const activeInvestments = investorInvestments.length;
-    const monthlyShare = "₹75,000";
-    const totalEarned = "₹3.75 L";
-    const pendingWithdrawal = "₹50,000";
+    const monthlyShare = "₹0";
+    const totalEarned = "₹0";
+    const pendingWithdrawal = "₹0";
     const notificationsCount = investorNotifications.length;
 
     const kpisHtml = `
@@ -44,14 +44,8 @@ window.Pages.investorDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("trending-up", "w-4 h-4 text-blue-500")} Active Capital Bonds Overview
         </h3>
-        <div class="flex flex-col gap-2.5">
-          <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-            <div>
-              <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">Adyar Regional Center Expansion Bond</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Model: Franchise Protection FOFO • ROI: 12% Per Annum</p>
-            </div>
-            <span class="px-2 py-0.5 rounded-full text-[8px] font-black border uppercase tracking-wider bg-emerald-500/10 text-emerald-600 border-emerald-500/20">Active</span>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No investment records available yet.
         </div>
       </div>
     `;
@@ -62,16 +56,8 @@ window.Pages.investorDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("activity", "w-4 h-4 text-indigo-500")} Recent Transactions Ledger
         </h3>
-        <div class="flex flex-col gap-2">
-          ${investorWithdrawals.slice(0, 3).map(w => `
-            <div class="flex justify-between items-center p-2 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl text-xs font-semibold">
-              <div>
-                <span class="font-bold text-slate-800 dark:text-slate-200">Capital Cashout: ${w.reqId}</span>
-                <span class="text-[9px] text-slate-400 block mt-0.5">Dispatched date: ${w.date}</span>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider ${w.status === 'Approved' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}">${w.status}</span>
-            </div>
-          `).join("")}
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No transaction history available yet.
         </div>
       </div>
     `;
@@ -82,15 +68,9 @@ window.Pages.investorDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("calendar", "w-4 h-4 text-emerald-500")} Upcoming Dividends Payout
         </h3>
-        <div class="flex flex-col gap-2 bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-3">
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Dividend Due Date:</span> <span class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-07-05</span>
-          </div>
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Expected Share:</span> <span class="font-bold text-emerald-600">₹75,000</span>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No payout scheduled yet.
         </div>
-        <div class="text-[10px] text-slate-450 text-center font-bold">Payout settled directly to ICICI Bank.</div>
       </div>
     `;
 
@@ -107,16 +87,8 @@ window.Pages.investorDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("bell", "w-4 h-4 text-amber-500")} Recent Alerts
         </h3>
-        <div class="flex flex-col gap-2.5">
-          ${investorNotifications.slice(0, 2).map(n => `
-            <div class="flex items-start gap-2 border-b border-slate-100 dark:border-slate-800 pb-2 text-xs">
-              <span class="text-blue-500 mt-0.5">${window.Helpers.icon("arrow-right-circle", "w-4 h-4")}</span>
-              <div>
-                <h4 class="font-bold text-slate-700 dark:text-slate-350">${n.title}</h4>
-                <p class="text-[9px] text-slate-400 mt-0.5 font-mono">${n.sentTime || "Recent"}</p>
-              </div>
-            </div>
-          `).join("")}
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No alerts available yet.
         </div>
       </div>
     `;
@@ -160,37 +132,8 @@ window.Pages.investorDashboard = function({
         <div class="p-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Active Capital Investment Bonds</h3>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                <th class="p-3">Bond ID</th>
-                <th class="p-3">Investment Amount</th>
-                <th class="p-3">Investment Type</th>
-                <th class="p-3">Zonal Location</th>
-                <th class="p-3">Expected ROI</th>
-                <th class="p-3">Bonds Status</th>
-                <th class="p-3 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${investorInvestments.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <td class="p-3 font-mono font-bold">${item.appNumber}</td>
-                  <td class="p-3 font-bold text-slate-800 dark:text-slate-100">₹${item.amount.toLocaleString()}</td>
-                  <td class="p-3">${item.investorType}</td>
-                  <td class="p-3 text-slate-500">${item.city || "Chennai"}</td>
-                  <td class="p-3 font-mono text-emerald-600 font-extrabold">12% Per Annum</td>
-                  <td class="p-3 align-middle">
-                    <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider bg-emerald-500/10 text-emerald-600 border-emerald-500/20">${item.status}</span>
-                  </td>
-                  <td class="p-3 text-right">
-                    ${window.Components.button({ variant: "outline", size: "xs", label: "Bond PDF", icon: "download", onclick: `UI.showToast('Downloading bond certificate scan copy...', 'success')` })}
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No investment bonds available yet.
         </div>
       </div>
     `;
@@ -198,47 +141,33 @@ window.Pages.investorDashboard = function({
 
   // 3. Revenue Sharing Tab
   const renderRevenue = () => {
-    // Trend chart SVG placeholder
-    const trendChart = window.Components.chartPlaceholder({
-      type: "line",
-      title: "Consolidated monthly revenue dividends splits distribution chart",
-      height: 110
-    });
-
     return `
       <div class="flex flex-col gap-6 text-left animate-fadeIn">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Monthly Dividends</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹75,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Total Revenue Earned</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹3,75,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Target ROI Ratio</span>
-            <span class="text-2xl font-black text-emerald-600 block mt-1">12%</span>
+            <span class="text-2xl font-black text-emerald-600 block mt-1">0%</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Zonal Share splits</span>
-            <span class="text-2xl font-black text-indigo-500 block mt-1">1.5%</span>
+            <span class="text-2xl font-black text-indigo-500 block mt-1">0%</span>
           </div>
         </div>
-
-        ${trendChart}
 
         <div class="glass-panel overflow-hidden rounded-2xl shadow-xl border-slate-200/50 dark:border-slate-800/50">
           <div class="p-4 border-b border-slate-100 dark:border-slate-800">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Revenue Sharing settlements history</h3>
           </div>
-          <div class="p-3 text-[11px] text-slate-500 font-semibold flex flex-col gap-2.5">
-            <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-              <span>Monthly Dividends Share splits (June 2026)</span> <span class="font-bold">₹75,000</span> <span class="text-emerald-600 font-extrabold">Paid (ICICI Bank *556677)</span>
-            </div>
-            <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-              <span>Monthly Dividends Share splits (May 2026)</span> <span class="font-bold">₹75,000</span> <span class="text-emerald-600 font-extrabold">Paid (ICICI Bank *556677)</span>
-            </div>
+          <div class="p-6 text-center text-xs text-slate-400">
+            No settlement history available yet.
           </div>
         </div>
       </div>

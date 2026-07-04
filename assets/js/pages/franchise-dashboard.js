@@ -21,8 +21,8 @@ window.Pages.franchiseDashboard = function({
     // KPI metrics calculations
     const totalStudents = franchiseStudents.length;
     const activeTrainers = franchiseTrainers.length;
-    const activeBatches = "4 Batches";
-    const monthlyRevenue = "₹2,50,000";
+    const activeBatches = "0";
+    const monthlyRevenue = "₹0";
     const pendingInvoices = franchiseInvoices.filter(i => i.status === "Unpaid").length;
     const alertsCount = franchiseAnnouncements.length;
 
@@ -50,16 +50,8 @@ window.Pages.franchiseDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("graduation-cap", "w-4 h-4 text-blue-500")} Newly Enrolled Candidates
         </h3>
-        <div class="flex flex-col gap-2">
-          ${franchiseStudents.slice(0, 3).map(s => `
-            <div class="flex justify-between items-center p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl text-xs font-semibold">
-              <div>
-                <span class="font-bold text-slate-800 dark:text-slate-200">${s.name}</span>
-                <span class="text-[9px] text-slate-400 block mt-0.5">${s.course} • Batch: ${s.slot}</span>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider ${s.feeStatus === 'Paid' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}">${s.feeStatus}</span>
-            </div>
-          `).join("")}
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No student enrollments available yet.
         </div>
       </div>
     `;
@@ -87,16 +79,8 @@ window.Pages.franchiseDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("bell", "w-4 h-4 text-amber-500")} Zonal Announcements
         </h3>
-        <div class="flex flex-col gap-2">
-          ${franchiseAnnouncements.slice(0, 2).map(n => `
-            <div class="flex items-start gap-2 border-b border-slate-100 dark:border-slate-800 pb-2 text-xs">
-              <span class="text-blue-500 mt-0.5">${window.Helpers.icon("arrow-right-circle", "w-4 h-4")}</span>
-              <div>
-                <h4 class="font-bold text-slate-700 dark:text-slate-350">${n.title}</h4>
-                <p class="text-[9px] text-slate-450 mt-0.5 font-mono">${n.sentTime || "Recent"}</p>
-              </div>
-            </div>
-          `).join("")}
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No announcements available yet.
         </div>
       </div>
     `;
@@ -141,33 +125,8 @@ window.Pages.franchiseDashboard = function({
         <div class="p-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Enrolled Students Roster</h3>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                <th class="p-3">User ID</th>
-                <th class="p-3">Student Name</th>
-                <th class="p-3">Email Address</th>
-                <th class="p-3">Course Allocation</th>
-                <th class="p-3">Batch Slot</th>
-                <th class="p-3">Fee Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${franchiseStudents.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <td class="p-3 font-mono font-bold">${item.appNumber}</td>
-                  <td class="p-3 font-bold text-slate-800 dark:text-slate-100">${item.name}</td>
-                  <td class="p-3">${item.email}</td>
-                  <td class="p-3 text-slate-500">${item.course}</td>
-                  <td class="p-3 font-mono text-indigo-500 font-bold">${item.slot}</td>
-                  <td class="p-3 align-middle">
-                    <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider ${item.feeStatus === 'Paid' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}">${item.feeStatus}</span>
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No student records available yet.
         </div>
       </div>
     `;
@@ -180,29 +139,8 @@ window.Pages.franchiseDashboard = function({
         <div class="p-4 border-b border-slate-100 dark:border-slate-800">
           <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Assigned Class Mentors & Trainers</h3>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                <th class="p-3">Trainer ID</th>
-                <th class="p-3">Trainer Name</th>
-                <th class="p-3">Email Address</th>
-                <th class="p-3">Specialization Scope</th>
-                <th class="p-3">Active Batches</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${franchiseTrainers.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <td class="p-3 font-mono font-bold">${item.appNumber}</td>
-                  <td class="p-3 font-bold text-slate-800 dark:text-slate-100">${item.name}</td>
-                  <td class="p-3">${item.email}</td>
-                  <td class="p-3 text-slate-500">${item.spec}</td>
-                  <td class="p-3 font-mono font-bold">${item.batchesCount} Batches</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No trainers assigned yet.
         </div>
       </div>
     `;
@@ -257,31 +195,8 @@ window.Pages.franchiseDashboard = function({
           <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Student Collections Invoices</h3>
           ${window.Components.button({ variant: "primary", size: "xs", label: "Create Student Invoice", icon: "plus", onclick: "UI.triggerFranchiseCreateInvoice()" })}
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                <th class="p-3">Invoice ID</th>
-                <th class="p-3">Candidate name</th>
-                <th class="p-3">Invoice Amount</th>
-                <th class="p-3">Due Date</th>
-                <th class="p-3">Payment status</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${franchiseInvoices.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <td class="p-3 font-mono font-bold">${item.invoiceId}</td>
-                  <td class="p-3 font-bold text-slate-800 dark:text-slate-100">${item.studentName}</td>
-                  <td class="p-3 font-bold">₹${item.amount.toLocaleString()}</td>
-                  <td class="p-3 font-mono text-[10px] text-slate-450">${item.dueDate}</td>
-                  <td class="p-3 align-middle">
-                    <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider ${item.status === 'Paid' ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}">${item.status}</span>
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No invoices available yet.
         </div>
       </div>
     `;
@@ -294,15 +209,15 @@ window.Pages.franchiseDashboard = function({
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Center Total Billing</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹5,00,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Franchise Share (50%)</span>
-            <span class="text-2xl font-black text-blue-600 block mt-1">₹2,50,000</span>
+            <span class="text-2xl font-black text-blue-600 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Settled Payouts</span>
-            <span class="text-2xl font-black text-emerald-600 block mt-1">₹2,00,000</span>
+            <span class="text-2xl font-black text-emerald-600 block mt-1">₹0</span>
           </div>
         </div>
 
@@ -310,29 +225,8 @@ window.Pages.franchiseDashboard = function({
           <div class="p-4 border-b border-slate-100 dark:border-slate-800">
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Franchise Settlements Ledger</h3>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse text-left">
-              <thead>
-                <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                  <th class="p-3">Reference ID</th>
-                  <th class="p-3">Date</th>
-                  <th class="p-3">Settlement amount</th>
-                  <th class="p-3">Payout Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${franchisePayouts.map(item => `
-                  <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                    <td class="p-3 font-mono font-bold">${item.refId}</td>
-                    <td class="p-3 font-mono text-[10px] text-slate-450">${item.date}</td>
-                    <td class="p-3 font-bold text-slate-800 dark:text-slate-100">₹${item.amount.toLocaleString()}</td>
-                    <td class="p-3 align-middle">
-                      <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider bg-emerald-500/10 text-emerald-600 border-emerald-500/20">${item.status}</span>
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
+          <div class="p-6 text-center text-xs text-slate-400">
+            No settlement records available yet.
           </div>
         </div>
       </div>
@@ -387,44 +281,14 @@ window.Pages.franchiseDashboard = function({
 
   // 9. Support Tab Content
   const renderSupport = () => {
-    // Mock local tickets log
-    const supportTickets = [
-      { ticketId: "TKT-2026-009", subject: "Commission Settlement Discrepancy June", priority: "Medium", status: "Open", date: "2026-06-27" }
-    ];
-
     return `
       <div class="glass-panel overflow-hidden rounded-2xl shadow-xl border-slate-200/50 dark:border-slate-800/50 text-left animate-fadeIn">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
           <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">My Help Desk Support Tickets</h3>
           ${window.Components.button({ variant: "primary", size: "xs", label: "File Ticket", icon: "plus", onclick: "UI.triggerFranchiseCreateTicket()" })}
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full border-collapse text-left">
-            <thead>
-              <tr class="bg-slate-50/50 dark:bg-slate-900/40 border-b border-slate-200/60 dark:border-slate-800/60 text-slate-400 uppercase tracking-widest text-[9px] font-bold">
-                <th class="p-3">Ticket ID</th>
-                <th class="p-3">Subject</th>
-                <th class="p-3">Priority</th>
-                <th class="p-3">Status</th>
-                <th class="p-3">Filing Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${supportTickets.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-350">
-                  <td class="p-3 font-mono font-bold">${item.ticketId}</td>
-                  <td class="p-3 font-bold text-slate-800 dark:text-slate-100">${item.subject}</td>
-                  <td class="p-3">
-                    <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider bg-slate-100 text-slate-500 border-slate-200">${item.priority}</span>
-                  </td>
-                  <td class="p-3">
-                    <span class="px-2 py-0.5 rounded-full text-[8px] font-bold border uppercase tracking-wider bg-emerald-500/10 text-emerald-600 border-emerald-500/20">${item.status}</span>
-                  </td>
-                  <td class="p-3 font-mono text-[10px] text-slate-450">${item.date}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No support tickets filed yet.
         </div>
       </div>
     `;

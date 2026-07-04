@@ -58,7 +58,7 @@ window.Pages.franchiseApplication = function({ step = "form", regDetails = null 
               <div class="flex flex-col gap-4">
                 <h3 class="text-xs font-black text-blue-500 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">1. Applicant Details</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  ${window.Components.textInput({ label: "Full Name", id: "fran-reg-name", placeholder: "e.g. Ramanathan K.", required: true, icon: "user" })}
+                  ${window.Components.textInput({ label: "Full Name", id: "fran-reg-name", placeholder: "e.g. Your Name", required: true, icon: "user" })}
                   ${window.Components.textInput({ label: "Company Name (Optional)", id: "fran-reg-company", placeholder: "e.g. Ramanathan Academies Pvt Ltd", icon: "briefcase" })}
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

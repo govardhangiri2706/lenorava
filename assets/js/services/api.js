@@ -59,13 +59,13 @@ window.API = {
     if (credentials.username === "admin@test.com" && credentials.password === "admin") {
       return this._request({
         success: true,
-        token: "jwt_token_sample_learnova_874f32a8e1b90d2e",
+        token: "",
         user: {
           id: "usr-101",
-          name: "Learnova Admin",
-          email: "admin@learnova.edu",
+          name: "System Administrator",
+          email: credentials.username,
           role: "System Administrator",
-          avatar: "LA"
+          avatar: "SA"
         }
       });
     } else {
@@ -118,6 +118,27 @@ window.API = {
     });
   },
 
+  // Frontend wrappers for backend auth APIs
+  login: async function(email, password) {
+    return this._requestJson('backend/api/login.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+  },
+
+  logout: async function() {
+    return this._requestJson('backend/api/logout.php', { method: 'POST' });
+  },
+
+  changePassword: async function(currentPassword, newPassword) {
+    return this._requestJson('backend/api/change_password.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currentPassword, newPassword })
+    });
+  },
+
   // 5. Operating Partner Registration
   registerPartner: function(partnerData) {
     console.log("[EspoCRM API] registerPartner called with:", partnerData);
@@ -158,37 +179,11 @@ window.API = {
   getDashboard: function() {
     console.log("[EspoCRM API] getDashboard metrics requested");
     return this._request({
-      kpiCards: [
-        { key: "leads", title: "Franchise Enquiries", value: "142", growth: "+14.8%", positive: true, icon: "users" },
-        { key: "partners", title: "Active Partners", value: "38", growth: "+8.3%", positive: true, icon: "briefcase" },
-        { key: "branches", title: "Operating Centers", value: "54", growth: "+12.5%", positive: true, icon: "map-pin" },
-        { key: "revenue", title: "Royalty Collected", value: "₹18,42,000", growth: "+21.2%", positive: true, icon: "indian-rupee" },
-        { key: "students", title: "Admitted Learners", value: "4,920", growth: "+26.4%", positive: true, icon: "graduation-cap" }
-      ],
-      notifications: [
-        { id: "n-1", text: "New franchise enquiry submitted by <b>Subramanian S.</b> for Madurai Zonal Center.", time: "10 mins ago", read: false, type: "lead" },
-        { id: "n-2", text: "Signed agreement uploaded for <b>Coimbatore Peelamedu</b> learning center.", time: "1 hour ago", read: false, type: "agreement" },
-        { id: "n-3", text: "Royalty payment of <b>₹42,000</b> verified for Bangalore East Branch.", time: "3 hours ago", read: true, type: "payment" },
-        { id: "n-4", text: "System connection with <b>EspoCRM REST API v1</b> was successfully synced.", time: "1 day ago", read: true, type: "system" }
-      ],
-      activities: [
-        { id: "a-1", text: "Franchise inquiry record created: Chennai Anna Nagar Branch", time: "Just now", type: "system" },
-        { id: "a-2", text: "Onboarding checklist completed: Coimbatore Peelamedu staff certification", time: "2 hours ago", type: "user" },
-        { id: "a-3", text: "Contract signed: Bangalore Indiranagar Branch", time: "Yesterday", type: "agreement" }
-      ],
-      quickActions: [
-        { id: "act-new-lead", label: "New Franchise Enquiry", action: "OPEN_WIZARD_LEAD" },
-        { id: "act-sch-meeting", label: "Schedule Meeting", action: "OPEN_MEETING_FORM" },
-        { id: "act-create-ag", label: "Create Agreement", action: "OPEN_AGREEMENT_CREATOR" },
-        { id: "act-rec-pay", label: "Record Payment", action: "OPEN_PAYMENT_LOGGER" },
-        { id: "act-assign-cl", label: "Assign Counselor", action: "OPEN_COUNSELOR_MODAL" }
-      ],
-      businessSummary: [
-        { label: "Daily Zonal Leads", value: "14 Enquiries", status: "positive" },
-        { label: "Zoning permits cleared", value: "4 Approvals", status: "neutral" },
-        { label: "Active training audits", value: "8 Centers", status: "warning" },
-        { label: "Royalty collections status", value: "98% Synced", status: "positive" }
-      ]
+      kpiCards: [],
+      notifications: [],
+      activities: [],
+      quickActions: [],
+      businessSummary: []
     });
   },
 
@@ -235,7 +230,7 @@ window.API = {
       return this._request({
         success: true,
         token: "fran-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Franchise Partner", role: "Franchise Partner", email }
+        user: { name: "Franchise Partner", role: "Franchise Partner", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Franchise Partner." });
@@ -247,7 +242,7 @@ window.API = {
       return this._request({
         success: true,
         token: "std-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Student Enrollee", role: "Student", email }
+        user: { name: "Student", role: "Student", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Student." });
@@ -259,7 +254,7 @@ window.API = {
       return this._request({
         success: true,
         token: "prt-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Channel Partner", role: "Channel Partner", email }
+        user: { name: "Channel Partner", role: "Channel Partner", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Channel Partner." });
@@ -271,7 +266,7 @@ window.API = {
       return this._request({
         success: true,
         token: "inv-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Capital Investor", role: "Investor", email }
+        user: { name: "Investor", role: "Investor", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Capital Investor." });
@@ -283,7 +278,7 @@ window.API = {
       return this._request({
         success: true,
         token: "brn-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Branch Manager", role: "Branch Manager", email }
+        user: { name: "Branch Manager", role: "Branch Manager", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Branch Manager." });
@@ -295,7 +290,7 @@ window.API = {
       return this._request({
         success: true,
         token: "stf-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Staff Member", role: "Staff", email }
+        user: { name: "Staff Member", role: "Staff", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Staff." });
@@ -307,7 +302,7 @@ window.API = {
       return this._request({
         success: true,
         token: "prn-token-learnova-" + Math.floor(Math.random() * 100000),
-        user: { name: "Sample Parent", role: "Parent", email }
+        user: { name: "Parent", role: "Parent", email }
       });
     }
     return this._request({ success: false, message: "Invalid email or password for Parent." });
@@ -318,17 +313,17 @@ window.API = {
     console.log("[EspoCRM API] checkStudentStatus with query:", query);
     const cleaned = query.trim().toUpperCase();
     let status = "Pending";
-    let name = "Sample Applicant";
+    let name = "Applicant";
 
     if (cleaned === "ADMIN@LEARNOVA.EDU" || cleaned === "REG-2026-001") {
       status = "Approved";
-      name = "Ananya Iyer";
+      name = "Applicant";
     } else if (cleaned === "PENDING@LEARNOVA.DEMO" || cleaned === "REG-2026-002") {
       status = "Pending";
-      name = "Subramanian K.";
+      name = "Applicant";
     } else if (cleaned === "REJECT@LEARNOVA.DEMO" || cleaned === "REG-2026-003") {
       status = "Rejected";
-      name = "Rahul Sharma";
+      name = "Applicant";
     }
 
     return this._request({
@@ -345,21 +340,21 @@ window.API = {
     console.log("[EspoCRM API] checkFranchiseStatus with query:", query);
     const cleaned = query.trim().toUpperCase();
     let status = "Pending";
-    let company = "Sample Franchise Applicant Corp";
-    let owner = "Sample Partner";
+    let company = "Franchise Applicant";
+    let owner = "Applicant";
 
     if (cleaned === "ADMIN@LEARNOVA.EDU" || cleaned === "APP-2026-001") {
       status = "Approved";
-      company = "Learnova Chennai South (K.R. Puram)";
-      owner = "K. Ramanathan";
+      company = "Franchise Applicant";
+      owner = "Applicant";
     } else if (cleaned === "PENDING@LEARNOVA.DEMO" || cleaned === "APP-2026-002") {
       status = "Pending";
-      company = "Peelamedu Tech Academies Ltd";
-      owner = "L. Subramanian";
+      company = "Franchise Applicant";
+      owner = "Applicant";
     } else if (cleaned === "REJECT@LEARNOVA.DEMO" || cleaned === "APP-2026-003") {
       status = "Rejected";
-      company = "Hyderabad STEM Centers";
-      owner = "Rajesh Patel";
+      company = "Franchise Applicant";
+      owner = "Applicant";
     }
 
     return this._request({
@@ -389,17 +384,17 @@ window.API = {
     console.log("[EspoCRM API] checkChannelPartnerStatus with query:", query);
     const cleaned = query.trim().toUpperCase();
     let status = "Pending";
-    let name = "Sample CP Partner";
+    let name = "Channel Partner Applicant";
 
     if (cleaned === "ADMIN@LEARNOVA.EDU" || cleaned === "CP-2026-001") {
       status = "Approved";
-      name = "Subramanian S.";
+      name = "Channel Partner Applicant";
     } else if (cleaned === "PENDING@LEARNOVA.DEMO" || cleaned === "CP-2026-002") {
       status = "Pending";
-      name = "Latha Murthy";
+      name = "Channel Partner Applicant";
     } else if (cleaned === "REJECT@LEARNOVA.DEMO" || cleaned === "CP-2026-003") {
       status = "Rejected";
-      name = "Dr. Rajesh Patel";
+      name = "Channel Partner Applicant";
     }
 
     return this._request({
@@ -416,17 +411,17 @@ window.API = {
     console.log("[EspoCRM API] checkInvestorStatus with query:", query);
     const cleaned = query.trim().toUpperCase();
     let status = "Pending";
-    let name = "Sample Capital Investor";
+    let name = "Investor Applicant";
 
     if (cleaned === "ADMIN@LEARNOVA.EDU" || cleaned === "INV-2026-001") {
       status = "Approved";
-      name = "Subbu Capital Group";
+      name = "Investor Applicant";
     } else if (cleaned === "PENDING@LEARNOVA.DEMO" || cleaned === "INV-2026-002") {
       status = "Pending";
-      name = "Ramesh Kumar";
+      name = "Investor Applicant";
     } else if (cleaned === "REJECT@LEARNOVA.DEMO" || cleaned === "INV-2026-003") {
       status = "Rejected";
-      name = "Strategic Angel Fund";
+      name = "Investor Applicant";
     }
 
     return this._request({
@@ -468,67 +463,53 @@ window.API = {
   getDashboardSummary: function() {
     return this._request({
       success: true,
-      students: 4924,
-      franchises: 38,
-      investors: 14,
-      partners: 112,
-      pending: 4,
-      active: 5088,
-      monthlyRevenue: 1840000,
-      franchiseRoyalty: 420000
+      students: 0,
+      franchises: 0,
+      investors: 0,
+      partners: 0,
+      pending: 0,
+      active: 0,
+      monthlyRevenue: 0,
+      franchiseRoyalty: 0
     });
   },
 
   getRecentActivities: function() {
     return this._request({
       success: true,
-      activities: [
-        { type: "register", text: "New Student Registered: Subramanian K.", time: "10 mins ago" },
-        { type: "approve", text: "Franchise Approved: Ramanathan K.", time: "2 hours ago" },
-        { type: "payment", text: "Royalty Payment Cleared: ₹1.8 Lakhs", time: "4 hours ago" },
-        { type: "upload", text: "Investor Deeds Uploaded: Subbu Capital Group", time: "Yesterday" }
-      ]
+      activities: []
     });
   },
 
   getRecentApplications: function() {
     return this._request({
       success: true,
-      applications: [
-        { id: "REG-2026-002", name: "Subramanian K.", type: "Student Admissions", status: "Pending", date: "2026-06-26" },
-        { id: "APP-2026-002", name: "L. Subramanian", type: "Franchise Expansion", status: "Pending", date: "2026-06-26" },
-        { id: "CP-2026-002", name: "Latha Murthy", type: "Channel Partner", status: "Pending", date: "2026-06-26" },
-        { id: "INV-2026-002", name: "Ramesh Kumar", type: "Capital Investor", status: "Pending", date: "2026-06-26" }
-      ]
+      applications: []
     });
   },
 
   getNotifications: function() {
     return this._request({
       success: true,
-      notifications: [
-        { type: "approvals", text: "4 pending approval submissions require verification." },
-        { type: "payments", text: "Zonal Center Coimbatore has ₹18,400 royalty collection overdue." },
-        { type: "support", text: "New support ticket submitted by partner: #TCK-294." }
-      ]
+      notifications: []
     });
   },
 
   getRevenueAnalytics: function() {
     return this._request({
       success: true,
-      labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-      values: [1200000, 1400000, 1350000, 1600000, 1750000, 1840000]
+      labels: [],
+      values: []
     });
   },
 
   getSystemHealth: function() {
     return this._request({
       success: true,
-      apiStatus: "Healthy",
-      storageUsage: "24.5 GB / 100 GB",
-      pendingTasks: 8,
-      version: "v2.4.0-stable"
+      apiStatus: "Pending",
+      storageUsage: "0 GB / 0 GB",
+      pendingTasks: 0,
+      version: ""
     });
   },
 

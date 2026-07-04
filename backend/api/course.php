@@ -1,6 +1,9 @@
 <?php
 
 require_once __DIR__ . '/../services/EspoCRMService.php';
+require_once __DIR__ . '/../middleware/auth.php';
+
+require_auth();
 
 try {
     $crm = new EspoCRMService();

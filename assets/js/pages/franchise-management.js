@@ -419,15 +419,15 @@ window.Pages.renderFranchiseProfileDrawer = function({ partner, logs, activeTab 
       <div class="grid grid-cols-3 gap-4 text-center bg-blue-50/20 dark:bg-blue-950/10 border border-blue-100/50 dark:border-blue-900/30 p-3 rounded-2xl text-xs mb-4">
         <div class="flex flex-col">
           <span class="text-[9px] text-slate-400 uppercase font-black">Franchise Fee</span>
-          <span class="text-sm font-black text-slate-700 dark:text-slate-300">₹5,00,000</span>
+          <span class="text-sm font-black text-slate-700 dark:text-slate-300">₹0</span>
         </div>
         <div class="flex flex-col">
           <span class="text-[9px] text-slate-400 uppercase font-black">Renewal Fee</span>
-          <span class="text-sm font-black text-slate-700 dark:text-slate-300">₹50,000</span>
+          <span class="text-sm font-black text-slate-700 dark:text-slate-300">₹0</span>
         </div>
         <div class="flex flex-col">
           <span class="text-[9px] text-slate-400 uppercase font-black">Outstanding</span>
-          <span class="text-sm font-black text-red-600 dark:text-red-400">₹15,000</span>
+          <span class="text-sm font-black text-red-600 dark:text-red-400">₹0</span>
         </div>
       </div>
     `;
@@ -451,16 +451,7 @@ window.Pages.renderFranchiseProfileDrawer = function({ partner, logs, activeTab 
           </thead>
           <tbody>
             <tr class="border-b border-slate-100 dark:border-slate-800/60 text-slate-500">
-              <td class="p-2">2026-06-25</td>
-              <td class="p-2 font-semibold">Royalty Fees Sync</td>
-              <td class="p-2">₹1,80,000</td>
-              <td class="p-2"><span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-emerald-500/10 text-emerald-600">PAID</span></td>
-            </tr>
-            <tr class="border-b border-slate-100 dark:border-slate-800/60 text-slate-500">
-              <td class="p-2">2026-05-25</td>
-              <td class="p-2 font-semibold">Royalty Fees Sync</td>
-              <td class="p-2">₹1,50,000</td>
-              <td class="p-2"><span class="px-1.5 py-0.5 rounded text-[8px] font-bold bg-emerald-500/10 text-emerald-600">PAID</span></td>
+              <td class="p-2" colspan="4" class="text-center text-slate-400">No payment history available yet.</td>
             </tr>
           </tbody>
         </table>

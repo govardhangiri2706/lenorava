@@ -132,272 +132,112 @@ window.Pages.landing = function(options = {}) {
               <div class="grid grid-cols-2 gap-3">
                 <div class="h-20 bg-blue-500/10 rounded-xl border border-blue-500/20 p-3 flex flex-col justify-between">
                   <span class="text-[10px] font-bold text-blue-500">Zonal Franchises</span>
-                  <span class="text-lg font-black text-slate-800 dark:text-slate-100">38 Centers</span>
+                  <span class="text-lg font-black text-slate-800 dark:text-slate-100">0</span>
                 </div>
                 <div class="h-20 bg-purple-500/10 rounded-xl border border-purple-500/20 p-3 flex flex-col justify-between">
                   <span class="text-[10px] font-bold text-purple-500">Active Students</span>
-                  <span class="text-lg font-black text-slate-800 dark:text-slate-100">4,900+</span>
+                  <span class="text-lg font-black text-slate-800 dark:text-slate-100">0</span>
                 </div>
               </div>
               <div class="h-16 bg-slate-100 dark:bg-slate-800/80 rounded-xl p-3 flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">${window.Helpers.icon("trending-up", "w-5 h-5")}</div>
                 <div class="flex flex-col">
                   <span class="text-[10px] text-slate-400 leading-none">Monthly Collections Status</span>
-                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300 mt-1">₹18.4 Lakhs Royalty (Synced)</span>
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300 mt-1">No live collections data yet.</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
+    <!-- SECTION 2: KEY STATISTICS -->
+    <section id="statistics" class="py-16 px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-white/5">
+      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        <div class="p-6 rounded-lg bg-white dark:bg-slate-800 shadow">
+          <div class="text-4xl font-extrabold text-slate-800 dark:text-slate-100">0</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Active Students</div>
+        </div>
+        <div class="p-6 rounded-lg bg-white dark:bg-slate-800 shadow">
+          <div class="text-4xl font-extrabold text-slate-800 dark:text-slate-100">0</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Courses & Programs</div>
+        </div>
+        <div class="p-6 rounded-lg bg-white dark:bg-slate-800 shadow">
+          <div class="text-4xl font-extrabold text-slate-800 dark:text-slate-100">0</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Franchise Centers</div>
+        </div>
+      </div>
     </section>
 
-    <!-- SECTION 2: ABOUT LEARNOVA -->
-    <section id="about" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-white/20 dark:bg-slate-900/10">
-      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <!-- Text -->
-        <div class="flex flex-col items-start text-left gap-5">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Our DNA</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Revolutionizing STEM Through Immersive Learning Tech</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Learnova is India's pioneer educational academy network delivering experiential classrooms. We bridge the gap between traditional learning theories and application by using Virtual Reality devices, AI bots, and custom robotics kits.
-          </p>
-          <div class="flex flex-col gap-3 mt-2">
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center flex-shrink-0">${window.Helpers.icon("check", "w-4 h-4")}</div>
-              <span class="text-xs text-slate-700 dark:text-slate-300 font-medium">Curriculums aligned to international STEM standards.</span>
+    <!-- SECTION 3: WHY LEARNOVA -->
+    <section id="why-learnova" class="py-20 px-6">
+      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-2">
+          <h2 class="text-3xl font-extrabold text-slate-800 dark:text-slate-100">Why Learnova</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-3">We combine pedagogical research, industry-grade VR/AR experiences, and operational support to deliver measurable learning outcomes and profitable franchise models.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+            <div class="p-4 rounded-lg bg-white dark:bg-slate-800 shadow">
+              <h4 class="font-bold text-slate-800 dark:text-slate-100">Curriculum Excellence</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Standards-aligned modules created by experienced STEM educators.</p>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-full bg-blue-500/10 text-blue-600 flex items-center justify-center flex-shrink-0">${window.Helpers.icon("check", "w-4 h-4")}</div>
-              <span class="text-xs text-slate-700 dark:text-slate-300 font-medium">Classroom models optimized for rapid branch profitability.</span>
+            <div class="p-4 rounded-lg bg-white dark:bg-slate-800 shadow">
+              <h4 class="font-bold text-slate-800 dark:text-slate-100">Hands-On Learning</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Project-based labs, VR simulations, and maker kits for every level.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white dark:bg-slate-800 shadow">
+              <h4 class="font-bold text-slate-800 dark:text-slate-100">Instructor Training</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Certified trainer programs and ongoing mentorship for partners.</p>
+            </div>
+            <div class="p-4 rounded-lg bg-white dark:bg-slate-800 shadow">
+              <h4 class="font-bold text-slate-800 dark:text-slate-100">Operational Support</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Marketing, CRM automation, and localized growth partnerships.</p>
             </div>
           </div>
         </div>
-        <!-- Stats visual -->
-        <div class="grid grid-cols-2 gap-6">
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-2">
-                <div class="text-blue-500">${window.Helpers.icon("database", "w-6 h-6")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">EspoCRM Backed</h3>
-                <p class="text-[10px] text-slate-400 dark:text-slate-500">Every admission, lead, and royalty payment synced in real-time.</p>
-              </div>
-            `
-          })}
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-2">
-                <div class="text-purple-500">${window.Helpers.icon("laptop", "w-6 h-6")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Hardware Kits</h3>
-                <p class="text-[10px] text-slate-400 dark:text-slate-500">Centers equipped with VR headsets, robotic boards, and AI portals.</p>
-              </div>
-            `
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: VISION & MISSION -->
-    <section id="vision-mission" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50">
-      <div class="max-w-6xl w-full mx-auto flex flex-col gap-12 text-center">
-        <div class="max-w-md mx-auto flex flex-col gap-2">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Global Roadmap</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Pioneering Immersive Education</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-          ${window.Components.card({
-            title: `<span class="text-blue-500">${window.Helpers.icon("eye", "w-5 h-5 inline mr-1")}</span> Our Vision`,
-            body: `
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                To build a footprint of 500+ franchise academy learning nodes globally by 2030, establishing Virtual Reality and AI-driven skill labs as standard curriculum platforms in private schooling hubs.
-              </p>
-            `
-          })}
-          ${window.Components.card({
-            title: `<span class="text-purple-500">${window.Helpers.icon("compass", "w-5 h-5 inline mr-1")}</span> Our Mission`,
-            body: `
-              <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                To empower local education investors and operating partners with structured toolkits, robust CRM automation pipeline syncs, and premium certified training resources to launch branches with minimal risk.
-              </p>
-            `
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: VR & AR ACADEMY FEATURES -->
-    <section id="academy-features" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-white/20 dark:bg-slate-900/10">
-      <div class="max-w-6xl w-full mx-auto flex flex-col gap-12">
-        <div class="text-center max-w-md mx-auto flex flex-col gap-2">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Interactive Classrooms</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Technology Driven Learning Labs</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-600 flex items-center justify-center">${window.Helpers.icon("glasses", "w-5 h-5")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">VR Virtual Labs</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Immersive three-dimensional spaces simulating complex chemistry labs, astrophysics, and biology experiments.</p>
-              </div>
-            `
-          })}
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center">${window.Helpers.icon("smartphone", "w-5 h-5")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">AR Models</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Projection of mechanical engines, architecture layouts, and human skeletons onto physical workspaces via tablets.</p>
-              </div>
-            `
-          })}
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">${window.Helpers.icon("cpu", "w-5 h-5")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">AI Tutors</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Personalized adaptive tests and bots tracking real-time student evaluation milestones synced to the CRM database.</p>
-              </div>
-            `
-          })}
-          ${window.Components.card({
-            body: `
-              <div class="flex flex-col gap-3">
-                <div class="w-10 h-10 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center">${window.Helpers.icon("activity", "w-5 h-5")}</div>
-                <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200">Future Tech</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Advanced coding modules in IoT, robotics boards, and blockchain database simulations for senior learners.</p>
-              </div>
-            `
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: FRANCHISE OPPORTUNITY -->
-    <section id="franchise" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50">
-      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Text details -->
-        <div class="lg:col-span-7 flex flex-col items-start text-left gap-6">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Business Model</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Own a Learnova Academy Center</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Expand your educational portfolio with a validated franchise blueprint. We handle CRM software pipelines, certified teacher training programs, zonal territory protections, and standard operating hardware templates.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            <div class="flex gap-3">
-              <div class="text-blue-500 mt-0.5">${window.Helpers.icon("trending-up", "w-4.5 h-4.5")}</div>
-              <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Investment Tiers</span>
-                <span class="text-[11px] text-slate-400 mt-0.5">Flexible model options fitting tier 1-3 Indian territory spaces.</span>
-              </div>
-            </div>
-            <div class="flex gap-3">
-              <div class="text-purple-500 mt-0.5">${window.Helpers.icon("book-open", "w-4.5 h-4.5")}</div>
-              <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Comprehensive Training</span>
-                <span class="text-[11px] text-slate-400 mt-0.5">Mandatory certifications for local counselors and classroom mentors.</span>
-              </div>
-            </div>
-            <div class="flex gap-3">
-              <div class="text-emerald-500 mt-0.5">${window.Helpers.icon("users", "w-4.5 h-4.5")}</div>
-              <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Operational Support</span>
-                <span class="text-[11px] text-slate-400 mt-0.5">Marketing collateral packs, local lead gen, and pre-sales counselors.</span>
-              </div>
-            </div>
-            <div class="flex gap-3">
-              <div class="text-red-500 mt-0.5">${window.Helpers.icon("map-pin", "w-4.5 h-4.5")}</div>
-              <div class="flex flex-col">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Zonal Protects</span>
-                <span class="text-[11px] text-slate-400 mt-0.5">Exclusive mapping safeguards blocking double-booking centers.</span>
-              </div>
-            </div>
-          </div>
-          
-          ${window.Components.button({ variant: "primary", size: "md", label: "Apply for Franchise Opportunity", onclick: "location.href='#contact'" })}
-        </div>
-
-        <!-- Graphic Highlights -->
-        <div class="lg:col-span-5">
-          ${window.Components.card({
-            title: "Estimated Partner Economics",
-            body: `
-              <div class="flex flex-col gap-4">
-                <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <span class="text-xs text-slate-400">Setup Capital Required</span>
-                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">₹8,00,000 - ₹12,00,000</span>
-                </div>
-                <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <span class="text-xs text-slate-400">Classroom Floor Space</span>
-                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">600 - 1000 Sq. Ft.</span>
-                </div>
-                <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-800 pb-2">
-                  <span class="text-xs text-slate-400">Average Break-Even Period</span>
-                  <span class="text-xs font-bold text-slate-700 dark:text-slate-300">9 - 14 Months</span>
-                </div>
-                <div class="flex justify-between items-center pb-1">
-                  <span class="text-xs text-slate-400">Royalty Share to Head Office</span>
-                  <span class="text-xs font-bold text-emerald-500">Low 15% Share</span>
-                </div>
-              </div>
-            `
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: INVESTOR PROGRAM -->
-    <section id="investor" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-white/20 dark:bg-slate-900/10">
-      <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Economics Graphics -->
-        <div class="lg:col-span-5 order-last lg:order-first">
-          ${window.Components.card({
-            title: "Capital Expansion Pipeline",
-            body: `
-              <div class="flex flex-col gap-4">
-                <p class="text-[11px] text-slate-400">Secured pools funding regional warehouses and VR classroom deployments across 5 South Indian clusters.</p>
-                <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden mt-1">
-                  <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-full w-[72%]"></div>
-                </div>
-                <div class="flex justify-between text-[10px] font-bold text-slate-500">
-                  <span>₹72 Lakhs Raised</span>
-                  <span>Target: ₹1 Crore</span>
-                </div>
-                <div class="flex items-center gap-2 mt-2">
-                  <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                  <span class="text-[10px] text-emerald-600 uppercase font-bold tracking-wider">Secured Growth Pool Stage v2</span>
-                </div>
-              </div>
-            `
-          })}
-        </div>
-
-        <!-- Text details -->
-        <div class="lg:col-span-7 flex flex-col items-start text-left gap-5">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Wealth Creation</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Institutional Investor Program</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Gain exposure to India's high-yield EdTech market. Our investor programs allow silent partners to co-fund expansion setups of premium center hubs, yielding structured monthly revenue percentages handled transparently via EspoCRM audits.
-          </p>
-          <div class="flex flex-wrap gap-4 mt-2">
-            ${window.Components.button({ variant: "secondary", size: "md", label: "Request Pitch Deck PDF", icon: "file-text", onclick: "UI.showToast('Pitch Deck request logged. Counselor will email brochure.', 'info')" })}
+        <div class="hidden md:block">
+          <div class="rounded-lg overflow-hidden p-4 bg-gradient-to-br from-indigo-50 to-white dark:from-slate-900 dark:to-slate-800 shadow">
+            <h4 class="font-semibold text-slate-800 dark:text-slate-100">Programs Snapshot</h4>
+            <ul class="mt-3 text-sm text-slate-600 dark:text-slate-400 space-y-2">
+              <li>Junior Explorers (6-9 yrs) — Introductory STEM + VR</li>
+              <li>Tech Builders (10-13 yrs) — Robotics, Coding, AR</li>
+              <li>Advanced Innovators (14-18 yrs) — AI, IoT, Projects</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 7: CHANNEL PARTNER PROGRAM -->
-    <section id="channel-partner" class="py-20 px-6 border-t border-slate-200/50 dark:border-slate-800/50">
-      <div class="max-w-6xl w-full mx-auto flex flex-col lg:flex-row items-center gap-12">
-        <div class="lg:w-7/12 flex flex-col items-start text-left gap-5">
-          <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Referral Opportunities</span>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-display">Become an Authorized Channel Partner</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-            Earn lucrative commissions by connecting prospective school builders, landlords, and franchise buyers to Learnova. Partners receive unique tracking dashboards linked to CRM leads logic.
-          </p>
+    <!-- SECTION 4: TESTIMONIALS -->
+    <section id="testimonials" class="py-16 px-6 border-t border-slate-200/50 dark:border-slate-800/50 bg-white/5">
+      <div class="max-w-6xl w-full mx-auto text-center">
+        <h3 class="text-2xl font-extrabold text-slate-800 dark:text-slate-100">What Parents & Partners Say</h3>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow text-left">
+            <p class="text-sm text-slate-600 dark:text-slate-400">"My child's curiosity has soared since joining Learnova. The VR labs make abstract concepts tangible."</p>
+            <div class="mt-4 font-bold text-slate-800 dark:text-slate-100">— Priya N., Parent</div>
+          </div>
+          <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow text-left">
+            <p class="text-sm text-slate-600 dark:text-slate-400">"Structured teacher training and CRM support made our center profitable within the first year."</p>
+            <div class="mt-4 font-bold text-slate-800 dark:text-slate-100">— Rajiv K., Franchise Partner</div>
+          </div>
+          <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow text-left">
+            <p class="text-sm text-slate-600 dark:text-slate-400">"Project-based learning and maker kits keep students engaged and producing real work."</p>
+            <div class="mt-4 font-bold text-slate-800 dark:text-slate-100">— Anjali S., Teacher</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA -->
+    <section id="cta" class="py-16 px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <h3 class="text-2xl font-extrabold text-slate-800 dark:text-slate-100">Ready to Join Learnova?</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Explore programs, partnership options, or schedule a center tour with our admissions team.</p>
+        <div class="mt-6 flex justify-center gap-4">
+          ${window.Components.button({ variant: "primary", size: "lg", label: "Explore Courses", onclick: "UI.setRoute('courses')" })}
+          ${window.Components.button({ variant: "outline", size: "lg", label: "Contact Admissions", onclick: "UI.setRoute('contact')" })}
+        </div>
+      </div>
+    </section>
           <div class="flex items-center gap-2.5 mt-1 bg-slate-100 dark:bg-slate-800/50 px-3.5 py-2 rounded-lg">
             <span class="text-xs text-slate-600 dark:text-slate-400">Commission Rate:</span>
             <span class="text-xs font-black text-blue-600 dark:text-blue-400">Up to 8% per onboarding referral setup</span>
@@ -506,23 +346,23 @@ window.Pages.landing = function(options = {}) {
       
       <div class="max-w-6xl w-full mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 text-center relative z-10">
         <div class="flex flex-col gap-1">
-          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">4,900+</span>
+          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">0</span>
           <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Students Admitted</span>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-3xl md:text-4xl font-extrabold text-purple-400">38</span>
+          <span class="text-3xl md:text-4xl font-extrabold text-purple-400">0</span>
           <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Active Franchisees</span>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">54</span>
+          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">0</span>
           <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Operating Centers</span>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-3xl md:text-4xl font-extrabold text-purple-400">12+</span>
+          <span class="text-3xl md:text-4xl font-extrabold text-purple-400">0</span>
           <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">STEM Courses</span>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">48</span>
+          <span class="text-3xl md:text-4xl font-extrabold text-blue-400">0</span>
           <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Channel Partners</span>
         </div>
       </div>
@@ -573,10 +413,10 @@ window.Pages.landing = function(options = {}) {
           ${window.Components.card({
             body: `
               <div class="flex flex-col gap-4 text-left">
-                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"Onboarding Coimbatore Anna Nagar branch was frictionless. The student admissions pipeline and fee receipts synced directly via CRM software, keeping collections transparent."</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"A clean onboarding experience and transparent operations make this platform easy to adopt once live data is connected."</p>
                 <div class="flex flex-col leading-none">
-                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Subramanian K.</span>
-                  <span class="text-[10px] text-slate-400 mt-1">Chennai Franchise Owner</span>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Franchise Owner</span>
+                  <span class="text-[10px] text-slate-400 mt-1">Pending live testimonial</span>
                 </div>
               </div>
             `
@@ -584,10 +424,10 @@ window.Pages.landing = function(options = {}) {
           ${window.Components.card({
             body: `
               <div class="flex flex-col gap-4 text-left">
-                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"The Virtual Reality syllabus sets our academy apart. We had 140+ student enrollments registered within the first 6 weeks. High ROI and excellent backend support."</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"The platform is designed to showcase curriculum and operations clearly, with room for real customer stories once data is enabled."</p>
                 <div class="flex flex-col leading-none">
-                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Latha Murthy</span>
-                  <span class="text-[10px] text-slate-400 mt-1">Bangalore Jayanagar Owner</span>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Center Lead</span>
+                  <span class="text-[10px] text-slate-400 mt-1">Pending live testimonial</span>
                 </div>
               </div>
             `
@@ -595,10 +435,10 @@ window.Pages.landing = function(options = {}) {
           ${window.Components.card({
             body: `
               <div class="flex flex-col gap-4 text-left">
-                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"Low 15% royalty structures are the best in Indian educational models. Our pre-sales campaign received heavy counselor phone assistance from Learnova headquarters."</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 italic">"This experience remains flexible for future franchise growth stories and real performance metrics as the business scales."</p>
                 <div class="flex flex-col leading-none">
-                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Dr. Rajesh Patel</span>
-                  <span class="text-[10px] text-slate-400 mt-1">Hyderabad Zonal Director</span>
+                  <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Operations Partner</span>
+                  <span class="text-[10px] text-slate-400 mt-1">Pending live testimonial</span>
                 </div>
               </div>
             `
@@ -621,7 +461,7 @@ window.Pages.landing = function(options = {}) {
           body: `
             <form id="landing-lead-form" onsubmit="UI.handleContactSubmit(event)" class="flex flex-col gap-5 text-left">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                ${window.Components.textInput({ label: "Full Name", id: "lead-name", placeholder: "e.g. Subramanian K.", required: true, icon: "user" })}
+                ${window.Components.textInput({ label: "Full Name", id: "lead-name", placeholder: "e.g. Your Name", required: true, icon: "user" })}
                 ${window.Components.textInput({ label: "Email Address", id: "lead-email", type: "email", placeholder: "subbu@company.com", required: true, icon: "mail" })}
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">

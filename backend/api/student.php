@@ -1,6 +1,10 @@
 <?php
 
 require_once __DIR__ . '/../services/EspoCRMService.php';
+require_once __DIR__ . '/../services/UserService.php';
+require_once __DIR__ . '/../middleware/auth.php';
+
+require_auth();
 
 try {
     $crm = new EspoCRMService();
@@ -25,6 +29,10 @@ try {
 
     if ($method === 'POST') {
         $data = $crm->post('CStudent', $payload);
+        
+        // Public registrations are queued for admin approval.
+        // Do NOT create login credentials here. Admin will approve via PUT which may create the login.
+
         echo json_encode($data, JSON_PRETTY_PRINT);
         exit;
     }
@@ -42,6 +50,28 @@ try {
         unset($body['id']);
 
         $data = $crm->put('CStudent/' . urlencode($id), $body);
+
+        // If status changed to Approved, create login user
+        try {
+            $status = $body['status'] ?? null;
+            if ($status && strtolower($status) === 'approved') {
+                // Ensure only administrators trigger user creation
+                if (isset($_SESSION['user']['role']) && stripos($_SESSION['user']['role'], 'admin') !== false) {
+                    $userSvc = new UserService();
+                    $email = $body['email'] ?? $payload['email'] ?? null;
+                    $name = $body['name'] ?? ($body['fullName'] ?? ($payload['name'] ?? 'Student'));
+                    if ($email) {
+                        $existing = $userSvc->findByEmail($email);
+                        if (!$existing) {
+                            $userSvc->createUser($name, $email, 'Student@123', 'Student', 'Active', true);
+                        }
+                    }
+                }
+            }
+        } catch (Exception $e) {
+            // ignore
+        }
+
         echo json_encode($data, JSON_PRETTY_PRINT);
         exit;
     }

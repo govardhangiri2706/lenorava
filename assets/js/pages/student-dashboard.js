@@ -45,18 +45,8 @@ window.Pages.studentDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("calendar", "w-4 h-4 text-blue-500")} Upcoming Live Classes
         </h3>
-        <div class="flex flex-col gap-2.5">
-          <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-            <div>
-              <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">VR STEM Science Lab - Session 8</h4>
-              <p class="text-[10px] text-slate-400 mt-0.5">Tomorrow at 10:00 AM • Trainer: Dr. Raghavan</p>
-            </div>
-            ${window.Components.button({ variant: "primary", size: "xs", label: "Join Class", onclick: "UI.showToast('Class session is not live yet.', 'info')" })}
-          </div>
-          <div class="p-3 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200">AI & Neural Networks - Guest Lecture</h4>
-            <p class="text-[10px] text-slate-400 mt-0.5">July 02, 02:00 PM • Trainer: Prof. S. Joshi</p>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No live class schedules are available yet.
         </div>
       </div>
     `;
@@ -87,15 +77,9 @@ window.Pages.studentDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("credit-card", "w-4 h-4 text-emerald-500")} Fee Payments Overview
         </h3>
-        <div class="flex flex-col gap-2 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl p-3">
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Course Fee:</span> <span class="font-bold text-slate-800 dark:text-slate-200">₹45,000</span>
-          </div>
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Status:</span> <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-extrabold text-[8px] uppercase">Fully Paid</span>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No payment history is available yet.
         </div>
-        <div class="text-[10px] text-slate-400 text-center font-bold">No outstanding payments due.</div>
       </div>
     `;
 
@@ -115,7 +99,7 @@ window.Pages.studentDashboard = function({
             <span class="text-[8px] text-slate-400 uppercase tracking-widest font-black">Completed</span>
           </div>
         </div>
-        <span class="text-[10px] text-slate-400 font-bold">Learning Hours Logged: 38.5 Hours</span>
+        <span class="text-[10px] text-slate-400 font-bold">Learning hours will appear after course activity is uploaded.</span>
       </div>
     `;
 

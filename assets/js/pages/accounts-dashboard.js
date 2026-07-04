@@ -19,12 +19,12 @@ window.Pages.accountsDashboard = function({
   // 1. Dashboard Tab Content
   const renderDashboard = () => {
     // KPI calculations
-    const totalRev = "₹25,00,000";
+    const totalRev = "₹0";
     const pendingCollections = accountsInvoices.filter(i => i.status === "Unpaid").length;
     const completedTx = accountsPayments.filter(p => p.status === "Completed").length;
     const refundRequests = accountsRefunds.filter(r => r.status === "Pending").length;
-    const monthlyProfit = "₹12,50,000";
-    const outstandingBal = "₹2,20,000";
+    const monthlyProfit = "₹0";
+    const outstandingBal = "₹0";
 
     const kpisHtml = `
       <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-6 animate-fadeIn">
@@ -278,24 +278,20 @@ window.Pages.accountsDashboard = function({
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Daily Fee Collection</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹45,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Monthly Fee Collection</span>
-            <span class="text-2xl font-black text-blue-600 block mt-1">₹2,50,000</span>
+            <span class="text-2xl font-black text-blue-600 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Annual Cumulative Collection</span>
-            <span class="text-2xl font-black text-emerald-600 block mt-1">₹25,00,000</span>
+            <span class="text-2xl font-black text-emerald-600 block mt-1">₹0</span>
           </div>
         </div>
 
-        <div class="glass-panel p-4 rounded-2xl">
-          ${window.Components.chartPlaceholder({
-            type: "bar",
-            title: "Consolidated platform system annual billing statistics",
-            height: 140
-          })}
+        <div class="glass-panel p-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 text-center text-xs text-slate-400">
+          No revenue analytics data available yet.
         </div>
       </div>
     `;
@@ -378,20 +374,9 @@ window.Pages.accountsDashboard = function({
   const renderFinancialReports = () => {
     return `
       <div class="glass-panel p-6 rounded-3xl text-left animate-fadeIn flex flex-col gap-4">
-        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">Profit & Loss Worksheet Summary (Q2 2026)</h3>
-        <div class="flex flex-col gap-2.5 text-xs font-semibold text-slate-750 dark:text-slate-350">
-          <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-850">
-            <span>Operating Gross Revenue</span> <span class="font-bold text-slate-800 dark:text-slate-200">₹25,00,000</span>
-          </div>
-          <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-850">
-            <span>Center Payout Expenses (Franchise Settlements)</span> <span class="font-bold text-red-500">-₹5,00,000</span>
-          </div>
-          <div class="flex justify-between py-1.5 border-b border-slate-100 dark:border-slate-850">
-            <span>Platform Infrastructure & Marketing Expenses</span> <span class="font-bold text-red-500">-₹7,50,000</span>
-          </div>
-          <div class="flex justify-between py-2 border-t-2 border-slate-200 dark:border-slate-700 text-sm font-extrabold text-slate-850 dark:text-slate-100">
-            <span>Net Corporate Profit</span> <span class="text-emerald-600">₹12,50,000</span>
-          </div>
+        <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 pb-2">Profit & Loss Worksheet Summary</h3>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-6 text-center text-xs text-slate-400">
+          No financial reports available yet.
         </div>
         <div class="flex justify-end gap-2 pt-2">
           ${window.Components.button({ variant: "outline", size: "sm", label: "Export P&L Worksheet", icon: "download", onclick: "UI.showToast('P&L Worksheet downloaded.', 'success')" })}
@@ -405,20 +390,11 @@ window.Pages.accountsDashboard = function({
     return `
       <div class="glass-panel overflow-hidden rounded-2xl shadow-xl border-slate-200/50 dark:border-slate-800/50 text-left animate-fadeIn">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
-          <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">GST (18%) & TDS (10%) Tax Summary Logs</h3>
+          <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">GST & TDS Tax Summary Logs</h3>
           ${window.Components.button({ variant: "outline", size: "xs", label: "Export GST Audit Report", icon: "download", onclick: "UI.showToast('GST audit spreadsheet downloaded.', 'success')" })}
         </div>
-        <div class="p-6 text-xs font-semibold text-slate-700 dark:text-slate-350 flex flex-col gap-4">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-              <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Gross GST Collected (18%)</span>
-              <span class="text-lg font-black text-slate-850 dark:text-slate-100 block mt-1">₹4,50,000</span>
-            </div>
-            <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-              <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Gross TDS Withheld (10%)</span>
-              <span class="text-lg font-black text-slate-850 dark:text-slate-100 block mt-1">₹2,50,000</span>
-            </div>
-          </div>
+        <div class="p-6 text-center text-xs text-slate-400">
+          No tax summary data available yet.
         </div>
       </div>
     `;

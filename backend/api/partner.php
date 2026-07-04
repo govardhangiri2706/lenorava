@@ -1,6 +1,9 @@
 <?php
 
 require_once __DIR__ . '/../services/EspoCRMService.php';
+require_once __DIR__ . '/../middleware/auth.php';
+
+require_auth();
 
 try {
     $crm = new EspoCRMService();
@@ -87,6 +90,8 @@ try {
             }
         }
 
+        // Partner applications are queued for admin approval. Do not create login here.
+
         echo json_encode($buildEntityResponse($data, 'create'), JSON_PRETTY_PRINT);
         exit;
     }
@@ -114,6 +119,28 @@ try {
                     'message' => $fallbackException->getMessage()
                 ];
             }
+        }
+
+        // If status changed to Approved, create login user
+        try {
+            $status = $body['status'] ?? null;
+            if ($status && strtolower($status) === 'approved') {
+                // Ensure only admin approvals create logins
+                if (isset($_SESSION['user']['role']) && stripos($_SESSION['user']['role'], 'admin') !== false) {
+                    require_once __DIR__ . '/../services/UserService.php';
+                    $userSvc = new UserService();
+                    $email = $body['email'] ?? $payload['email'] ?? null;
+                    $name = $body['name'] ?? ($body['companyName'] ?? ($payload['name'] ?? 'Partner'));
+                    if ($email) {
+                        $existing = $userSvc->findByEmail($email);
+                        if (!$existing) {
+                            $userSvc->createUser($name, $email, 'Partner@123', 'ChannelPartner', 'Active', true);
+                        }
+                    }
+                }
+            }
+        } catch (Exception $e) {
+            // ignore user creation errors
         }
 
         echo json_encode($buildEntityResponse($data, 'update'), JSON_PRETTY_PRINT);

@@ -1,6 +1,10 @@
 <?php
 
 require_once __DIR__ . '/../services/EspoCRMService.php';
+require_once __DIR__ . '/../services/UserService.php';
+require_once __DIR__ . '/../middleware/auth.php';
+
+require_auth();
 
 try {
     $crm = new EspoCRMService();
@@ -25,6 +29,24 @@ try {
 
     if ($method === 'POST') {
         $data = $crm->post('CCenter', $payload);
+
+        // Create login user for center only when an administrator creates the center
+        try {
+            if (isset($_SESSION['user']['role']) && stripos($_SESSION['user']['role'], 'admin') !== false) {
+                $userSvc = new UserService();
+                $email = $payload['email'] ?? null;
+                $name = $payload['name'] ?? ($payload['centerName'] ?? 'Center');
+                if ($email) {
+                    $existing = $userSvc->findByEmail($email);
+                    if (!$existing) {
+                        $userSvc->createUser($name, $email, 'Center@123', 'Center', 'Active', true);
+                    }
+                }
+            }
+        } catch (Exception $e) {
+            // ignore
+        }
+
         echo json_encode($data, JSON_PRETTY_PRINT);
         exit;
     }

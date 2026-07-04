@@ -1,6 +1,10 @@
 <?php
 
 require_once __DIR__ . '/../services/EspoCRMService.php';
+require_once __DIR__ . '/../middleware/auth.php';
+
+require_auth();
+require_once __DIR__ . '/../services/UserService.php';
 
 try {
     $crm = new EspoCRMService();
@@ -25,6 +29,10 @@ try {
 
     if ($method === 'POST') {
         $data = $crm->post('CInvestor', $payload);
+
+        // Public investor applications should be pending admin approval.
+        // Do not create login credentials on initial submission.
+
         echo json_encode($data, JSON_PRETTY_PRINT);
         exit;
     }
@@ -42,6 +50,28 @@ try {
         unset($body['id']);
 
         $data = $crm->put('CInvestor/' . urlencode($id), $body);
+
+        // If status changed to Approved, create login user
+        try {
+            $status = $body['status'] ?? null;
+            if ($status && strtolower($status) === 'approved') {
+                // Only allow creation when an admin performs the approval
+                if (isset($_SESSION['user']['role']) && stripos($_SESSION['user']['role'], 'admin') !== false) {
+                    $userSvc = new UserService();
+                    $email = $body['email'] ?? $payload['email'] ?? null;
+                    $name = $body['name'] ?? ($body['companyName'] ?? ($payload['name'] ?? 'Investor'));
+                    if ($email) {
+                        $existing = $userSvc->findByEmail($email);
+                        if (!$existing) {
+                            $userSvc->createUser($name, $email, 'Investor@123', 'Investor', 'Active', true);
+                        }
+                    }
+                }
+            }
+        } catch (Exception $e) {
+            // ignore
+        }
+
         echo json_encode($data, JSON_PRETTY_PRINT);
         exit;
     }

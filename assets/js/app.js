@@ -46,73 +46,12 @@ window.UI = {
     approvalDetailsId: null,
     approvalDetailsTab: "students",
     approvalQueues: {
-      students: [
-        { appNumber: "REG-2026-001", name: "Ananya Iyer", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Approved", dob: "2002-04-12", gender: "female", course: "VR STEM Science Lab", batch: "weekday-evening", mode: "online", address: "12 Church Road, Adyar", city: "Chennai", state: "Tamil Nadu", pincode: "600020" },
-        { appNumber: "REG-2026-002", name: "Subramanian K.", email: "pending@learnova.demo", mobile: "9876543211", date: "2026-06-26", status: "Pending", dob: "2003-08-20", gender: "male", course: "AI & Neural Networks", batch: "weekday-morning", mode: "offline", address: "42 Peelamedu Zonal Road", city: "Coimbatore", state: "Tamil Nadu", pincode: "641004" },
-        { appNumber: "REG-2026-003", name: "Rahul Sharma", email: "reject@learnova.demo", mobile: "9876543212", date: "2026-06-27", status: "Rejected", dob: "2001-11-05", gender: "male", course: "Robotics & Hardware", batch: "weekend-afternoon", mode: "hybrid", address: "55 Gachibowli Zonal Towers", city: "Hyderabad", state: "Telangana", pincode: "500032" }
-      ],
-      franchises: [
-        { appNumber: "APP-2026-001", name: "K. Ramanathan", company: "Ramanathan Academies Pvt Ltd", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Approved", exp: "5 Years", model: "FOFO", invest: "12-20L", count: "2 centers", targetCity: "Chennai", targetState: "Tamil Nadu", address: "11 Adyar Zonal Office", city: "Chennai", state: "Tamil Nadu", pincode: "600020" },
-        { appNumber: "APP-2026-002", name: "L. Subramanian", company: "Peelamedu Tech Academies Ltd", email: "pending@learnova.demo", mobile: "9876543211", date: "2026-06-26", status: "Pending", exp: "2 Years", model: "FICO", invest: "8-12L", count: "1 center", targetCity: "Coimbatore", targetState: "Tamil Nadu", address: "7 Zonal Tech Block", city: "Coimbatore", state: "Tamil Nadu", pincode: "641004" },
-        { appNumber: "APP-2026-003", name: "Rajesh Patel", company: "Hyderabad STEM Centers", email: "reject@learnova.demo", mobile: "9876543212", date: "2026-06-27", status: "Rejected", exp: "8 Years", model: "FOFO", invest: "above-20L", count: "4 centers", targetCity: "Hyderabad", targetState: "Telangana", address: "Hyderabad STEM House", city: "Hyderabad", state: "Telangana", pincode: "500032" }
-      ],
-      partners: [
-        { appNumber: "CP-2026-001", name: "Subramanian S.", company: "Subbu Consultants Group", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Approved", dob: "1988-02-14", occupation: "Corporate Broker", exp: "12 Years", region: "Chennai South", address: "Subbu Zonal Offices", city: "Chennai", state: "Tamil Nadu", pincode: "600020", refExp: "heavy", sales: "expert", network: "above-500", why: "To scale regional STEM centers referral pipelines." },
-        { appNumber: "CP-2026-002", name: "Latha Murthy", company: "Independent", email: "pending@learnova.demo", mobile: "9876543211", date: "2026-06-26", status: "Pending", dob: "1994-06-19", occupation: "Marketing Consultant", exp: "4 Years", region: "Coimbatore City", address: "19 Ram Nagar Lane", city: "Coimbatore", state: "Tamil Nadu", pincode: "641009", refExp: "moderate", sales: "intermediate", network: "100-500", why: "To utilize current school network systems." },
-        { appNumber: "CP-2026-003", name: "Dr. Rajesh Patel", company: "Patel Trust Board", email: "reject@learnova.demo", mobile: "9876543212", date: "2026-06-27", status: "Rejected", dob: "1975-09-08", occupation: "Trust Trustee", exp: "20 Years", region: "Hyderabad West", address: "Dr Patel Clinic Zonal", city: "Hyderabad", state: "Telangana", pincode: "500032", refExp: "none", sales: "none", network: "under-100", why: "Wants to expand non-profit STEM workshops." }
-      ],
-      investors: [
-        { appNumber: "INV-2026-001", name: "Subbu Capital Group", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Approved", dob: "1972-12-05", occupation: "Fund Manager", amount: "above-1C", type: "Strategic Investor", purpose: "Zonal safeguards expansions", model: "Franchise Protection models", pan: "AAAPS1234K", aadhaar: "123456789012", address: "Subbu Capital Chambers", city: "Chennai", state: "Tamil Nadu", pincode: "600020" },
-        { appNumber: "INV-2026-002", name: "Ramesh Kumar", email: "pending@learnova.demo", mobile: "9876543211", date: "2026-06-26", status: "Pending", dob: "1985-05-30", occupation: "Industrialist", amount: "25-50L", type: "Individual", purpose: "Asset portfolio allocation", model: "FOFO", pan: "BBAPS5678L", aadhaar: "567890123456", address: "42 Industrial Sector", city: "Coimbatore", state: "Tamil Nadu", pincode: "641004" },
-        { appNumber: "INV-2026-003", name: "Strategic Angel Fund", email: "reject@learnova.demo", mobile: "9876543212", date: "2026-06-27", status: "Rejected", dob: "1980-01-20", occupation: "Angel Network", amount: "50L-1C", type: "Angel Investor", purpose: "Early stage STEM seed capital", model: "FICO", pan: "CCAPS9012M", aadhaar: "901234567890", address: "Strategic House Zonal", city: "Hyderabad", state: "Telangana", pincode: "500032" }
-      ]
+      students: [],
+      franchises: [],
+      partners: [],
+      investors: []
     },
-    activityLogs: {
-      "REG-2026-001": [
-        { date: "2026-06-25 09:00", action: "Submitted", admin: "System", remarks: "Applicant submitted registration via portal." },
-        { date: "2026-06-25 14:00", action: "Approved", admin: "Learnova Admin", remarks: "Credentials audited and approved." }
-      ],
-      "REG-2026-002": [
-        { date: "2026-06-26 10:00", action: "Submitted", admin: "System", remarks: "Applicant submitted registration via portal." }
-      ],
-      "REG-2026-003": [
-        { date: "2026-06-27 11:00", action: "Submitted", admin: "System", remarks: "Applicant submitted registration via portal." },
-        { date: "2026-06-27 15:00", action: "Rejected", admin: "Learnova Admin", remarks: "Birth certificate mismatch." }
-      ],
-      "APP-2026-001": [
-        { date: "2026-06-25 09:00", action: "Submitted", admin: "System", remarks: "Franchise request submitted via website." },
-        { date: "2026-06-25 14:00", action: "Approved", admin: "Learnova Admin", remarks: "Territorial safeguards cleared." }
-      ],
-      "APP-2026-002": [
-        { date: "2026-06-26 10:00", action: "Submitted", admin: "System", remarks: "Franchise request submitted via website." }
-      ],
-      "APP-2026-003": [
-        { date: "2026-06-27 11:00", action: "Submitted", admin: "System", remarks: "Franchise request submitted via website." },
-        { date: "2026-06-27 15:00", action: "Rejected", admin: "Learnova Admin", remarks: "Zoning conflict in Hyderabad West." }
-      ],
-      "CP-2026-001": [
-        { date: "2026-06-25 09:00", action: "Submitted", admin: "System", remarks: "Partner registration submitted via website." },
-        { date: "2026-06-25 14:00", action: "Approved", admin: "Learnova Admin", remarks: "Referrals commission tier set." }
-      ],
-      "CP-2026-002": [
-        { date: "2026-06-26 10:00", action: "Submitted", admin: "System", remarks: "Partner registration submitted via website." }
-      ],
-      "CP-2026-003": [
-        { date: "2026-06-27 11:00", action: "Submitted", admin: "System", remarks: "Partner registration submitted via website." },
-        { date: "2026-06-27 15:00", action: "Rejected", admin: "Learnova Admin", remarks: "Failed target network audit check." }
-      ],
-      "INV-2026-001": [
-        { date: "2026-06-25 09:00", action: "Submitted", admin: "System", remarks: "Investor application submitted via website." },
-        { date: "2026-06-25 14:00", action: "Approved", admin: "Learnova Admin", remarks: "Capital liquidity safeguards verified." }
-      ],
-      "INV-2026-002": [
-        { date: "2026-06-26 10:00", action: "Submitted", admin: "System", remarks: "Investor application submitted via website." }
-      ],
-      "INV-2026-003": [
-        { date: "2026-06-27 11:00", action: "Submitted", admin: "System", remarks: "Investor application submitted via website." },
-        { date: "2026-06-27 15:00", action: "Rejected", admin: "Learnova Admin", remarks: "Aadhaar and PAN documentation discrepancies." }
-      ]
-    },
+    activityLogs: {},
     studentSearchQuery: "",
     studentCourseFilter: "",
     studentBatchFilter: "",
@@ -121,12 +60,8 @@ window.UI = {
     studentSortKey: "name",
     studentSortOrder: "asc",
     studentDetailsId: null,
-    studentList: [
-      { appNumber: "REG-2026-001", name: "Ananya Iyer", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Active", dob: "2002-04-12", gender: "female", course: "VR STEM Science Lab", batch: "weekday-evening", mode: "online", address: "12 Church Road, Adyar", city: "Chennai", state: "Tamil Nadu", pincode: "600020", trainer: "Dr. K. Raghavan", certificatesIssued: 1 },
-      { appNumber: "REG-2026-005", name: "Rajesh Koothrapali", email: "rajesh@learnova.demo", mobile: "9876543215", date: "2026-06-21", status: "Active", dob: "2004-09-12", gender: "male", course: "AI & Neural Networks", batch: "weekend-afternoon", mode: "offline", address: "15 University Rd", city: "Pune", state: "Maharashtra", pincode: "411007", trainer: "Prof. S. Joshi", certificatesIssued: 0 },
-      { appNumber: "REG-2026-006", name: "Priya Sen", email: "priya@learnova.demo", mobile: "9876543216", date: "2026-06-15", status: "Inactive", dob: "2003-01-22", gender: "female", course: "Robotics & Hardware", batch: "weekday-morning", mode: "hybrid", address: "9 Salt Lake Block CD", city: "Kolkata", state: "West Bengal", pincode: "700064", trainer: "Prof. S. Bose", certificatesIssued: 1 }
-    ],
-    franchiseSearchQuery: "",
+    studentList: [],
+    franchiseSearchQuery: ""
     franchiseTypeFilter: "",
     franchiseAgreementFilter: "",
     franchiseStatusFilter: "",
@@ -135,12 +70,8 @@ window.UI = {
     franchiseSortOrder: "asc",
     franchiseDetailsId: null,
     franchiseProfileTab: "profile",
-    franchiseList: [
-      { appNumber: "APP-2026-001", name: "Ramanathan Academies Pvt Ltd", ownerName: "K. Ramanathan", email: "admin@learnova.edu", mobile: "9876543210", date: "2026-06-25", status: "Active", model: "FOFO", revenue: 180000, address: "11 Zonal Office, Adyar", city: "Chennai", state: "Tamil Nadu", pincode: "600020", code: "FRAN-MA-001", agreementStatus: "Active", expiry: "2027-06-25", centers: [ { name: "VRX Adyar Hub", location: "12 Church Road, Adyar", status: "Active", capacity: 40 } ] },
-      { appNumber: "APP-2026-005", name: "Coimbatore STEM Centers", ownerName: "L. Subramanian", email: "coimbatore@learnova.demo", mobile: "9876543211", date: "2026-06-26", status: "Active", model: "FICO", revenue: 150000, address: "7 Zonal Tech Block", city: "Coimbatore", state: "Tamil Nadu", pincode: "641004", code: "FRAN-CBE-002", agreementStatus: "Pending Renewal", expiry: "2026-07-26", centers: [ { name: "VRX Peelamedu Block", location: "42 Zonal Road", status: "Active", capacity: 30 } ] },
-      { appNumber: "APP-2026-006", name: "Hyderabad STEM Tech", ownerName: "Rajesh Patel", email: "hyderabad@learnova.demo", mobile: "9876543212", date: "2026-06-27", status: "Suspended", model: "FOFO", revenue: 0, address: "Hyderabad STEM House", city: "Hyderabad", state: "Telangana", pincode: "500032", code: "FRAN-HYD-003", agreementStatus: "Expired", expiry: "2026-05-27", centers: [ { name: "VRX Gachibowli Lab", location: "55 Zonal Towers", status: "Inactive", capacity: 25 } ] }
-    ],
-    investorSearchQuery: "",
+    franchiseList: [],
+    investorSearchQuery: ""
     investorTypeFilter: "",
     investorBondFilter: "",
     investorStatusFilter: "",
@@ -149,12 +80,8 @@ window.UI = {
     investorSortOrder: "asc",
     investorDetailsId: null,
     investorProfileTab: "profile",
-    investorList: [
-      { appNumber: "APP-2026-003", name: "Subbu Capital Group", ownerName: "Subramanian Swamy", email: "subbu@capital.demo", mobile: "9876543233", date: "2026-06-25", status: "Active", investorType: "Strategic Investor", amount: 15000000, monthlyShare: 75000, bondStatus: "Active", address: "Capital Block, T-Nagar", city: "Chennai", state: "Tamil Nadu", pincode: "600017", withdrawals: [ { reqId: "WTH-201", date: "2026-06-25", amount: 50000, status: "Pending" }, { reqId: "WTH-184", date: "2026-05-10", amount: 45000, status: "Approved" } ] },
-      { appNumber: "APP-2026-007", name: "Anil Malhotra", ownerName: "Anil Malhotra", email: "anil@malhotra.demo", mobile: "9876543244", date: "2026-06-26", status: "Active", investorType: "Individual", amount: 5000000, monthlyShare: 25000, bondStatus: "Active", address: "Malhotra Mansion, Bandra", city: "Mumbai", state: "Maharashtra", pincode: "400050", withdrawals: [] },
-      { appNumber: "APP-2026-008", name: "Tech Ventures LLC", ownerName: "Vikram Mehta", email: "techventures@ventures.demo", mobile: "9876543255", date: "2026-06-27", status: "Suspended", investorType: "Company", amount: 20000000, monthlyShare: 0, bondStatus: "Expired", address: "Hinjewadi IT Zone", city: "Pune", state: "Maharashtra", pincode: "411057", withdrawals: [] }
-    ],
-    partnerSearchQuery: "",
+    investorList: [],
+    partnerSearchQuery: ""
     partnerExpFilter: "",
     partnerStatusFilter: "",
     partnerSelectedIds: [],
@@ -162,12 +89,8 @@ window.UI = {
     partnerSortOrder: "asc",
     partnerDetailsId: null,
     partnerProfileTab: "profile",
-    partnerList: [
-      { appNumber: "APP-2026-004", name: "Suresh Marketing Agencies", ownerName: "Suresh Pillai", email: "suresh@marketing.demo", mobile: "9876543266", date: "2026-06-25", status: "Active", experience: 8, totalLeads: 20, convertedLeads: 8, commission: 45000, pendingCommission: 15000, address: "Agencies Block, Sadar", city: "Nagpur", state: "Maharashtra", pincode: "440001", region: "West Zone", leadsList: [ { name: "Rahul Deshmukh", city: "Nagpur", status: "Converted", date: "2026-06-25" }, { name: "Sanjay Singhania", city: "Mumbai", status: "Pending", date: "2026-06-26" } ] },
-      { appNumber: "APP-2026-009", name: "South Leads Expansion", ownerName: "V. R. Krishnan", email: "southleads@expansion.demo", mobile: "9876543277", date: "2026-06-26", status: "Active", experience: 10, totalLeads: 35, convertedLeads: 15, commission: 90000, pendingCommission: 0, address: "STEM Tower, Guindy", city: "Chennai", state: "Tamil Nadu", pincode: "600032", region: "South Zone", leadsList: [] },
-      { appNumber: "APP-2026-010", name: "North Ventures Group", ownerName: "Nitin Gadkari", email: "northventures@ventures.demo", mobile: "9876543288", date: "2026-06-27", status: "Suspended", experience: 5, totalLeads: 12, convertedLeads: 3, commission: 15000, pendingCommission: 10000, address: "Hinjewadi Phase 2", city: "Pune", state: "Maharashtra", pincode: "411057", region: "West Zone", leadsList: [] }
-    ],
-    leadSearchQuery: "",
+    partnerList: [],
+    leadSearchQuery: ""
     leadSourceFilter: "",
     leadPriorityFilter: "",
     leadStatusFilter: "",
@@ -177,12 +100,8 @@ window.UI = {
     leadDetailsId: null,
     leadProfileTab: "details",
     leadActiveTab: "kanban",
-    leadList: [
-      { appNumber: "APP-2026-020", name: "Rahul Deshmukh", email: "rahul@website.demo", mobile: "9876543299", source: "Website", priority: "Low", status: "New", assignedTo: "Ramesh Sharma", followupDate: "2026-06-28", createdDate: "2026-06-25", notesList: [] },
-      { appNumber: "APP-2026-021", name: "Sanjay Singhania", email: "sanjay@whatsapp.demo", mobile: "9876543200", source: "WhatsApp", priority: "High", status: "Contacted", assignedTo: "Anil Mehta", followupDate: "2026-06-27", createdDate: "2026-06-26", notesList: [ { date: "2026-06-26", time: "11:30", author: "Anil Mehta", comment: "First contact established. Client expressed interest in regional franchises." } ] },
-      { appNumber: "APP-2026-022", name: "Aarti Rao", email: "aarti@referral.demo", mobile: "9876543201", source: "Channel Partner Referral", priority: "Urgent", status: "Qualified", assignedTo: "Vikram Sen", followupDate: "2026-06-27", createdDate: "2026-06-27", notesList: [] }
-    ],
-    docSearchQuery: "",
+    leadList: [],
+    docSearchQuery: ""
     docCatFilter: "",
     docTypeFilter: "",
     docStatusFilter: "",
@@ -192,12 +111,8 @@ window.UI = {
     docDetailsId: null,
     docProfileTab: "info",
     docActiveTab: "repository",
-    documentList: [
-      { appNumber: "DOC-2026-001", name: "Signed Franchise Agreement.pdf", category: "Agreements", relatedEntityName: "FRAN-MUM-001 (Mumbai Center)", uploadedBy: "Anil Mehta", uploadDate: "2026-06-25", status: "Verified", fileType: "PDF", versionHistory: [ { ver: "V1", date: "2026-06-25", author: "Anil Mehta", notes: "Signed agreement scan copy uploaded." } ] },
-      { appNumber: "DOC-2026-002", name: "Student Identity KYC Proof.jpg", category: "Identity Proof", relatedEntityName: "STD-2026-001 (Rohan Shinde)", uploadedBy: "Ramesh Sharma", uploadDate: "2026-06-26", status: "Pending", fileType: "JPG", versionHistory: [ { ver: "V1", date: "2026-06-26", author: "Ramesh Sharma", notes: "Aadhaar Card copy submitted." } ] },
-      { appNumber: "DOC-2026-003", name: "Affiliate Marketing Certificates.zip", category: "Certificates", relatedEntityName: "PTN-2026-001 (Suresh Pillai)", uploadedBy: "Vikram Sen", uploadDate: "2026-06-27", status: "Under Review", fileType: "ZIP", versionHistory: [ { ver: "V1", date: "2026-06-27", author: "Vikram Sen", notes: "Corporate training qualifications archive." } ] }
-    ],
-    paySearchQuery: "",
+    documentList: [],
+    paySearchQuery: ""
     payCatFilter: "",
     payMethodFilter: "",
     payStatusFilter: "",
@@ -207,12 +122,8 @@ window.UI = {
     payDetailsId: null,
     payProfileTab: "details",
     payActiveTab: "ledger",
-    paymentList: [
-      { appNumber: "PAY-2026-001", refNo: "REF-2026-901", name: "Rohan Shinde", category: "Student Fees", amount: 45000, method: "UPI", status: "Paid", paymentDate: "2026-06-25", dueDate: "2026-06-25" },
-      { appNumber: "PAY-2026-002", refNo: "REF-2026-902", name: "Mumbai Center (Anil Mehta)", category: "Franchise Fees", amount: 250000, method: "Bank Transfer", status: "Pending", paymentDate: "2026-06-26", dueDate: "2026-07-05" },
-      { appNumber: "PAY-2026-003", refNo: "REF-2026-903", name: "Vikram Sen", category: "Investor Transactions", amount: 500000, method: "Cheque", status: "Refunded", paymentDate: "2026-06-27", dueDate: "2026-06-27" }
-    ],
-    revSearchQuery: "",
+    paymentList: [],
+    revSearchQuery: ""
     revSourceFilter: "",
     revStatusFilter: "",
     revSelectedIds: [],
@@ -221,12 +132,8 @@ window.UI = {
     revDetailsId: null,
     revProfileTab: "info",
     revActiveTab: "ledger",
-    revenueSharingList: [
-      { appNumber: "REV-2026-001", name: "Aditya Birla", investmentAmount: 1000000, revenueGenerated: 1200000, sharePercentage: 1.5, shareAmount: 18000, status: "Paid", settlementDate: "2026-06-25", source: "Franchise Revenue", bankDetails: { bankName: "HDFC Bank", accountNo: "50100229983344", ifsc: "HDFC0000104", payeeName: "Aditya Birla" } },
-      { appNumber: "REV-2026-002", name: "Sameer Joshi", investmentAmount: 2500000, revenueGenerated: 800000, sharePercentage: 3.5, shareAmount: 28000, status: "Pending", settlementDate: "2026-06-26", source: "Student Fees", bankDetails: { bankName: "ICICI Bank", accountNo: "000401556677", ifsc: "ICIC0000004", payeeName: "Sameer Joshi" } },
-      { appNumber: "REV-2026-003", name: "Suresh Pillai", investmentAmount: 5000000, revenueGenerated: 1500000, sharePercentage: 6.0, shareAmount: 90000, status: "Processing", settlementDate: "2026-06-27", source: "VRX Center Revenue", bankDetails: { bankName: "Axis Bank", accountNo: "9120100229384", ifsc: "UTIB0000234", payeeName: "Suresh Pillai" } }
-    ],
-    courseSearchQuery: "",
+    revenueSharingList: [],
+    courseSearchQuery: ""
     courseCatFilter: "",
     courseAudienceFilter: "",
     courseTrainerFilter: "",
@@ -237,12 +144,8 @@ window.UI = {
     courseDetailsId: null,
     courseProfileTab: "info",
     courseActiveTab: "catalog",
-    courseList: [
-      { appNumber: "CRS-2026-001", name: "Operations Manual & Franchise Onboarding", category: "Franchise Management", targetAudience: "Franchisees", trainer: "Anil Mehta", duration: "4 Weeks", status: "Active", enrollments: 8, completionRate: 85, description: "Comprehensive modules detailing franchise center setup, regional advertising campaigns, and staff recruitment protocols.", prerequisites: "Signed Franchise Agreement", difficulty: "Intermediate" },
-      { appNumber: "CRS-2026-002", name: "CRM Lead Management & Affiliate Success", category: "Sales CRM", targetAudience: "Channel Partners", trainer: "Vikram Sen", duration: "2 Weeks", status: "Active", enrollments: 12, completionRate: 90, description: "Operational tutorial for channel partner representatives covering opportunity pipelines and conversion tracking tools.", prerequisites: "Approved Channel Partner Status", difficulty: "Beginner" },
-      { appNumber: "CRS-2026-003", name: "Full Stack VR/AR Development with Unity", category: "Technology", targetAudience: "Students", trainer: "Ramesh Sharma", duration: "12 Weeks", status: "Draft", enrollments: 0, completionRate: 0, description: "Technical courses path covering C# programming, VR/AR sdk integrations, and Unity scene assembly guidelines.", prerequisites: "Basic C# knowledge", difficulty: "Advanced" }
-    ],
-    ticketSearchQuery: "",
+    courseList: [],
+    ticketSearchQuery: ""
     ticketStatusFilter: "",
     ticketPriorityFilter: "",
     ticketCatFilter: "",
@@ -253,21 +156,9 @@ window.UI = {
     ticketDetailsId: null,
     ticketProfileTab: "info",
     ticketActiveTab: "inbox",
-    ticketList: [
-      { appNumber: "TKT-2026-001", subject: "CGST Tax Invoice Correction", requester: "Anil Mehta (Mumbai Center)", role: "Franchisees", priority: "High", category: "Payments", assignedTo: "Anil Mehta", status: "In Progress", createdDate: "2026-06-25", description: "Royalty fee CGST tax rate displays 18% instead of zonal concessions of 9%. Please resolve calculations.", email: "mumbai.partner@learnova.com", conversationsThread: [ { sender: "System", time: "2026-06-25 10:00", text: "Support ticket registered by requester.", system: true }, { sender: "Requester", time: "2026-06-25 10:05", text: "Royalty invoice displays wrong tax. Please fix CGST/SGST calculations." }, { sender: "Staff Representative", time: "2026-06-26 14:30", text: "Hello! We reviewed your payments references. CGST scaled back to 9% as per zonal norms." } ], internalNotes: [ { author: "Anil Mehta", date: "2026-06-26 14:20", text: "Checked zonal agreements. Tax rebate applies. Updates processing." } ], resolutionSummary: "" },
-      { appNumber: "TKT-2026-002", subject: "Unity License Key Activation Error", requester: "Rohan Shinde", role: "Students", priority: "Critical", assignedTo: "Ramesh Sharma", status: "Open", createdDate: "2026-06-26", description: "LMS course enrollment unity serial key activation returns error code 503. Cannot complete Module 2 assignments.", email: "rohan.shinde@learnova.com", conversationsThread: [ { sender: "System", time: "2026-06-26 09:00", text: "Support ticket registered by requester.", system: true } ], internalNotes: [], resolutionSummary: "" },
-      { appNumber: "TKT-2026-003", subject: "Commission Payout Direct Bank Details", requester: "Suresh Pillai", role: "Channel Partners", priority: "Low", assignedTo: "Vikram Sen", status: "Resolved", createdDate: "2026-06-27", description: "Please update my bank details for commissions payouts settlements.", email: "suresh.partner@learnova.com", conversationsThread: [ { sender: "System", time: "2026-06-27 08:00", text: "Support ticket registered by requester.", system: true } ], internalNotes: [], resolutionSummary: "Bank account updated in channel partner profile roster." }
-    ],
-    reportList: [
-      { appNumber: "RPT-2026-001", name: "Monthly Consolidated Financials", category: "Payments", generatedBy: "Anil Mehta", generatedDate: "2026-06-25", status: "Ready", summary: "Total collections analysis of franchise royalty and students fee splits.", detailsTable: [ { label: "Royalty Collected", value: "₹2,50,000" }, { label: "Fees Collected", value: "₹1,80,000" }, { label: "Net Cash", value: "₹3,40,000" } ], insights: [ "cgst/sgst zonal rebates correctly adjusted.", "CGST invoice tax correction saved ₹45,000." ] },
-      { appNumber: "RPT-2026-002", name: "Student Admissions & LMS Course Completion", category: "Students", generatedBy: "Ramesh Sharma", generatedDate: "2026-06-26", status: "Ready", summary: "Student admissions growth rates and course completions percentage SLA.", detailsTable: [ { label: "Admissions Count", value: "42 Learners" }, { label: "Completions Rate", value: "88%" }, { label: "Active course enrollment", value: "3 Paths" } ], insights: [ "Technology category course enrollment has highest traction.", "average completions target above SLA." ] },
-      { appNumber: "RPT-2026-003", name: "Support Desk SLA Resolution Time", category: "Support Tickets", generatedBy: "Vikram Sen", generatedDate: "2026-06-27", status: "Ready", summary: "Support ticket resolution speed and critical escalation statistics.", detailsTable: [ { label: "Total resolved", value: "15 Tickets" }, { label: "Critical Escalations", value: "1 Critical" }, { label: "Average Resolution time", value: "4.2 Hours" } ], insights: [ "SLA response time is well within 6h bounds." ] }
-    ],
-    notificationMgtList: [
-      { appNumber: "NTF-2026-001", title: "Welcome to Learnova franchise", type: "Announcements", recipientGroup: "Franchisees", status: "Sent", scheduledTime: "2026-06-25 10:00", sentTime: "2026-06-25 10:02", createdBy: "Anil Mehta", subject: "Onboarding Kit", message: "Welcome onboard! Please access the LMS workspace center partners courses to download the Franchise Operations Manual and complete Module 1 overview video guides." },
-      { appNumber: "NTF-2026-002", title: "Payment Royalty Due Reminder", type: "Email Notifications", recipientGroup: "Franchisees", status: "Scheduled", scheduledTime: "2026-06-30 09:00", sentTime: "", createdBy: "Ramesh Sharma", subject: "Royalty Payment Reminder", message: "Dear partner, your monthly franchise royalty fee billing is due on 2026-07-05. Please re-download updated CGST/SGST invoices and complete bank transfers." },
-      { appNumber: "NTF-2026-003", title: "Support Ticket Resolution SLA", type: "System Notifications", recipientGroup: "Students", status: "Draft", scheduledTime: "", sentTime: "", createdBy: "Vikram Sen", subject: "Ticket Resolved", message: "Hello learner, your support request TKT-2026-002 has been resolved by representative staff. Your Unity License Activation code is updated in your profile drawer." }
-    ],
+    ticketList: [],
+    reportList: [],
+    notificationMgtList: [],
     notificationSearchQuery: "",
     notificationTypeFilter: "",
     notificationStatusFilter: "",
@@ -278,91 +169,42 @@ window.UI = {
     notificationProfileTab: "preview",
     notificationActiveTab: "inbox",
     studentDashboardTab: "dashboard",
-    studentCourses: [
-      { appNumber: "CRS-2026-001", name: "Operations Manual & Franchise Onboarding", trainer: "Anil Mehta", duration: "4 Weeks", status: "Completed", progress: 100 },
-      { appNumber: "CRS-2026-003", name: "Full Stack VR/AR Development with Unity", trainer: "Ramesh Sharma", duration: "12 Weeks", status: "Active", progress: 65 }
-    ],
-    studentAssignments: [
-      { appNumber: "ASG-2026-001", title: "Unity Scene Assembly Lab 1", course: "Full Stack VR/AR Development with Unity", dueDate: "2026-07-02", status: "Pending", marks: "" },
-      { appNumber: "ASG-2026-002", title: "Operations Quiz & Onboarding Manual", course: "Operations Manual & Franchise Onboarding", dueDate: "2026-06-24", status: "Submitted", marks: "95/100" }
-    ],
-    studentCertificates: [
-      { appNumber: "CRT-2026-001", title: "Operations Manual Certificate", course: "Operations Manual & Franchise Onboarding", issueDate: "2026-06-25" }
-    ],
-    studentPayments: [
-      { appNumber: "PAY-2026-001", refNo: "REF-2026-901", name: "Rohan Shinde", category: "Student Fees", amount: 45000, method: "UPI", status: "Paid", paymentDate: "2026-06-25" }
-    ],
-    studentTickets: [
-      { appNumber: "TKT-2026-002", subject: "Unity License Key Activation Error", category: "Technical Support", priority: "Critical", status: "Open", createdDate: "2026-06-26" }
-    ],
-    studentDownloads: [
-      { name: "Unity AR/VR Development Handbook.pdf", fileType: "PDF" },
-      { name: "Franchise Center Layout Blueprint.dwg", fileType: "DWG" }
-    ],
-    studentNotifications: [
-      { title: "Downtime Scheduled Announcement", type: "Announcements", sentTime: "2026-06-27", message: "Learnova CRM portal will undergo routine cloud database maintenance on Sunday 2026-06-29 from 02:00 to 04:00 IST." }
-    ],
+    studentCourses: [],
+    studentAssignments: [],
+    studentCertificates: [],
+    studentPayments: [],
+    studentTickets: [],
+    studentDownloads: [],
+    studentNotifications: [],
     partnerDashboardTab: "dashboard",
-    partnerLeads: [
-      { appNumber: "APP-2026-020", name: "Rahul Deshmukh", email: "rahul@website.demo", mobile: "9876543299", source: "Channel Partner Referral", priority: "Low", status: "Converted", createdDate: "2026-06-25" },
-      { appNumber: "APP-2026-021", name: "Sanjay Singhania", email: "sanjay@whatsapp.demo", mobile: "9876543200", source: "Channel Partner Referral", priority: "High", status: "Qualified", createdDate: "2026-06-26" }
-    ],
-    partnerTickets: [
-      { appNumber: "TKT-2026-003", subject: "Commission Payout Direct Bank Details", category: "Payments", priority: "Low", status: "Resolved", createdDate: "2026-06-27" }
-    ],
-    partnerDownloads: [
-      { name: "Learnova Brand Guidelines Kit.pdf", fileType: "PDF" },
-      { name: "Referral Commission Contract.pdf", fileType: "PDF" }
-    ],
-    partnerNotifications: [
-      { title: "Commission Payout Settled Successfully", type: "Commission Updates", sentTime: "2026-06-25", message: "Your referred lead conversion commission payout of ₹45,000 has been credited to Axis Bank." },
-      { title: "Downtime Scheduled Announcement", type: "Announcements", sentTime: "2026-06-27", message: "Learnova CRM portal will undergo routine cloud database maintenance on Sunday 2026-06-29 from 02:00 to 04:00 IST." }
-    ],
+    partnerLeads: [],
+    partnerTickets: [],
+    partnerDownloads: [],
+    partnerNotifications: [],
     investorDashboardTab: "dashboard",
-    investorDashboardInvestments: [
-      { appNumber: "INV-2026-001", amount: 15000000, investorType: "Institutional strategic partner", city: "Chennai", status: "Active" }
-    ],
-    investorDashboardWithdrawals: [
-      { reqId: "WTH-2026-001", amount: 50000, date: "2026-06-25", status: "Approved" }
-    ],
-    investorDashboardReports: [
-      { name: "Consolidated Revenue Share Statement June 2026.xlsx", fileType: "EXCEL" },
-      { name: "Investor Tax Deductible Compliance Form 16A.pdf", fileType: "PDF" }
-    ],
-    investorDashboardDocuments: [
-      { name: "Learnova Strategic Capital Investment Contract.pdf", fileType: "PDF" },
-      { name: "Adyar Expansion Bond Certificate.pdf", fileType: "PDF" }
-    ],
-    investorDashboardTickets: [
-      { appNumber: "TKT-2026-004", subject: "Tax TDS certificate request FY26", category: "Payments", priority: "Medium", status: "Open", createdDate: "2026-06-27" }
-    ],
-    investorDashboardNotifications: [
-      { title: "Dividends share credit confirmed", type: "Revenue Updates", sentTime: "2026-06-25", message: "Your monthly revenue share dividends of ₹75,000 for May 2026 has been credited to ICICI Bank." },
-      { title: "Downtime Scheduled Announcement", type: "Announcements", sentTime: "2026-06-27", message: "Learnova CRM portal will undergo routine cloud database maintenance on Sunday 2026-06-29 from 02:00 to 04:00 IST." }
-    ],
+    investorDashboardInvestments: [],
+    investorDashboardWithdrawals: [],
+    investorDashboardReports: [],
+    investorDashboardDocuments: [],
+    investorDashboardTickets: [],
+    investorDashboardNotifications: [],
     settingsActiveTab: "general",
     systemSettings: {
       platformName: "Learnova Franchise Hub",
       orgName: "Learnova Group Private Limited",
-      orgAddress: "402, Elite Arcade, T-Nagar, Chennai - 600017",
-      orgGst: "33AAAAA1111A1Z1",
-      orgPan: "AAAAA1111A",
+      orgAddress: "",
+      orgGst: "",
+      orgPan: "",
       timezone: "Asia/Kolkata",
       currency: "INR",
       themeMode: "light",
-      systemVersion: "v2.4.1",
-      environment: "Production",
-      storageUsage: "4.2 GB",
-      apiStatus: "Online",
-      lastBackup: "2 Hours Ago",
-      backups: [
-        { name: "learnova_db_auto_20260627.tar.gz", date: "2026-06-27 02:00", size: "245 MB", checksum: "8f5a2b3c4d5e" },
-        { name: "learnova_db_auto_20260626.tar.gz", date: "2026-06-26 02:00", size: "244 MB", checksum: "9a8b7c6d5e4f" }
-      ],
-      apiKeys: [
-        { label: "WordPress Frontend Integration Client", scope: "Production", keyVal: "pk_live_8849302837ffac992019" },
-        { label: "Mobile Application Gateway", scope: "Staging", keyVal: "pk_test_3748291048bcde283710" }
-      ]
+      systemVersion: "",
+      environment: "Local",
+      storageUsage: "0 GB",
+      apiStatus: "Pending",
+      lastBackup: "Not yet synced",
+      backups: [],
+      apiKeys: []
     },
     userSearchQuery: "",
     userRoleFilter: "",
@@ -373,12 +215,7 @@ window.UI = {
     userActiveTab: "all",
     userDetailsId: null,
     userProfileTab: "personal",
-    userList: [
-      { appNumber: "USR-2026-001", name: "Learnova Admin", email: "admin@learnova.com", mobile: "9876543201", role: "Administrators", status: "Active", lastLogin: "2026-06-27 10:45", createdDate: "2026-01-01" },
-      { appNumber: "USR-2026-002", name: "Rohan Shinde", email: "rohan.shinde@learnova.com", mobile: "9876543202", role: "Students", status: "Active", lastLogin: "2026-06-27 12:20", createdDate: "2026-06-25" },
-      { appNumber: "USR-2026-003", name: "Suresh Pillai", email: "suresh@marketing.demo", mobile: "9876543266", role: "Channel Partners", status: "Active", lastLogin: "2026-06-26 14:10", createdDate: "2026-06-20" },
-      { appNumber: "USR-2026-004", name: "Subbu Swamy", email: "subbu.swamy@capital.demo", mobile: "9876543277", role: "Investors", status: "Active", lastLogin: "2026-06-27 08:30", createdDate: "2026-06-15" }
-    ],
+    userList: [],
     roleSearchQuery: "",
     roleSearchUser: "",
     roleStatusFilter: "",
@@ -388,78 +225,30 @@ window.UI = {
     roleDetailsId: null,
     roleProfileTab: "permissions",
     rbacSection: "roles",
-    rbacPendingApprovals: [
-      { id: "REQ-2026-001", userName: "Rohan Shinde", requestedScope: "Payments: Approve", reason: "Zonal center fee collection override justification.", status: "Pending" }
-    ],
-    rbacAuditLogs: [
-      { type: "Security Event", timestamp: "2026-06-27 15:45", actor: "Super Administrator", message: "Role created: Zonal Accounts Auditor" }
-    ],
-    roleList: [
-      { roleName: "Super Administrator", description: "Full immutable platform administrative credentials access.", usersAssigned: 1, permissionsCount: 160, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Administrator", description: "Zonal franchise center controllers workspace auditing capabilities.", usersAssigned: 0, permissionsCount: 140, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Student", description: "Enrolled training curriculum progress, LMS tutorials downloads, and billing records.", usersAssigned: 1, permissionsCount: 40, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Franchise", description: "Center agreements audits, candidate leads approvals pipelines, and payments.", usersAssigned: 0, permissionsCount: 60, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Channel Partner", description: "Referrals candidate tracking CRM, commission reports ledger, and brand assets.", usersAssigned: 1, permissionsCount: 50, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Investor", description: "Strategic expansion capital portfolios tracking, withdrawals desk, and audits ledger.", usersAssigned: 1, permissionsCount: 50, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Trainer", description: "Lesson schedules composers, progress sheets marks, and LMS classrooms.", usersAssigned: 0, permissionsCount: 50, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Support Executive", description: "Resolution threads timeline builders, tickets assignments, and internal remarks.", usersAssigned: 0, permissionsCount: 60, createdDate: "2026-01-01", status: "Active", isCustom: false },
-      { roleName: "Accounts Manager", description: "Billing invoicing generations, pending payments lists, and commission dividends splits.", usersAssigned: 0, permissionsCount: 70, createdDate: "2026-01-01", status: "Active", isCustom: false }
-    ],
+    rbacPendingApprovals: [],
+    rbacAuditLogs: [],
+    roleList: [],
     franchiseDashboardTab: "dashboard",
-    franchiseStudents: [
-      { appNumber: "STD-2026-002", name: "Rohan Shinde", email: "rohan.shinde@learnova.com", mobile: "9876543202", course: "Full Stack VR/AR Development with Unity", slot: "Slot A (09:00 - 11:00)", feeStatus: "Paid" }
-    ],
-    franchiseTrainers: [
-      { appNumber: "TRN-2026-001", name: "Anil Mehta", email: "anil.mehta@learnova.com", spec: "Unity VR Engineering", batchesCount: 2 }
-    ],
-    franchiseInvoices: [
-      { invoiceId: "INV-2026-501", studentName: "Rohan Shinde", amount: 45000, dueDate: "2026-06-25", status: "Paid" }
-    ],
-    franchisePayouts: [
-      { refId: "PAY-2026-101", amount: 200000, date: "2026-06-25", status: "Settled" }
-    ],
-    franchiseAnnouncements: [
-      { title: "Zonal Center Meeting", type: "Corporate Meeting", sentTime: "2026-06-27", message: "Zonal franchise center partners meeting scheduled for Monday 2026-06-29 at 15:00 IST via Zoom." }
-    ],
+    franchiseStudents: [],
+    franchiseTrainers: [],
+    franchiseInvoices: [],
+    franchisePayouts: [],
+    franchiseAnnouncements: [],
     trainerDashboardTab: "dashboard",
-    trainerStudents: [
-      { appNumber: "STD-2026-002", name: "Rohan Shinde", email: "rohan.shinde@learnova.com", course: "Full Stack VR/AR Development with Unity", avgGrade: "A", attendance: "94%" }
-    ],
-    trainerCourses: [
-      { code: "CRS-2026-A1", title: "Full Stack VR/AR Development with Unity", center: "Adyar Center", slots: "Slot A (09:00 - 11:00)", progress: "40%" }
-    ],
-    trainerAssignments: [
-      { id: "ASG-VR-101", studentName: "Rohan Shinde", title: "Unity VR Scene Setup", grade: "Pending", date: "2026-06-26" }
-    ],
-    trainerLiveSessions: [
-      { id: "LIV-VR-401", title: "Unity SDK Setup and XR Inputs Integration", date: "2026-06-28", time: "14:00 - 16:00" }
-    ],
+    trainerStudents: [],
+    trainerCourses: [],
+    trainerAssignments: [],
+    trainerLiveSessions: [],
     accountsDashboardTab: "dashboard",
-    accountsPayments: [
-      { id: "TXN-2026-001", studentName: "Rohan Shinde", invoiceId: "INV-2026-501", amount: 45000, method: "Razorpay Check", date: "2026-06-25", status: "Completed" }
-    ],
-    accountsInvoices: [
-      { invoiceId: "INV-2026-501", studentName: "Rohan Shinde", amount: 45000, dueDate: "2026-06-25", status: "Paid" }
-    ],
-    accountsRefunds: [
-      { id: "REF-2026-001", studentName: "Rohan Shinde", amount: 15000, reason: "Class Slot mismatch", status: "Pending" }
-    ],
-    accountsExpenses: [
-      { id: "EXP-2026-301", title: "AWS Cloud database instances subscription", category: "Infrastructure", amount: 12000, date: "2026-06-25" }
-    ],
-    accountsSettlements: [
-      { refId: "SET-2026-401", partnerName: "Subbu Swamy", role: "Investor", amount: 10000, status: "Settled" }
-    ],
+    accountsPayments: [],
+    accountsInvoices: [],
+    accountsRefunds: [],
+    accountsExpenses: [],
+    accountsSettlements: [],
     supportDashboardTab: "dashboard",
-    supportFAQs: [
-      { question: "How to apply for center franchise audit?", answer: "Center agreements audits are filed under franchise applications registers workspace." }
-    ],
-    supportKB: [
-      { category: "LMS", title: "Unity XR toolkit SDK installation guide", description: "Learn how to import and deploy Unity VR SDKs." }
-    ],
-    supportLiveChat: [
-      { studentName: "Rohan Shinde", course: "Full Stack VR/AR Development with Unity" }
-    ]
+    supportFAQs: [],
+    supportKB: [],
+    supportLiveChat: []
   },
 
   // 1. Initialize UI Environment
@@ -647,6 +436,7 @@ window.UI = {
     "#/documents": "document-management",
     "#/reports": "reports",
     "#/settings": "settings"
+    ,"#/access-denied": "access-denied"
   },
 
   getViewHash: function(viewId) {
@@ -691,6 +481,7 @@ window.UI = {
       
       "settings": "#/settings",
       "student-settings": "#/settings"
+      ,"access-denied": "#/access-denied"
     };
     return viewToHash[viewId] || `#/${viewId}`;
   },
@@ -799,7 +590,7 @@ window.UI = {
   // 2. Render App Layout Structure
   _renderAppShellInternal: function() {
     // 1. If we are on public landing page view or individual public pages, use public shell
-    const publicPages = ["landing", "about", "courses", "franchise", "contact"];
+    const publicPages = ["landing", "about", "courses", "franchise", "contact", "access-denied"];
     if (publicPages.includes(this.state.activeView)) {
       const { navbarHtml, contentHtml, footerHtml } = window.Pages.landing({ activeTab: this.state.activeView });
       document.getElementById("app-root").innerHTML = window.Layouts.publicShell({
@@ -1022,6 +813,37 @@ window.UI = {
       // Mount the dashboard contents
       document.getElementById("sandbox-preview-root").innerHTML = window.Pages.adminDashboard();
 
+      window.Helpers.refreshIcons();
+      return;
+    }
+
+    // Change Password forced page
+    if (this.state.activeView === "change-password") {
+      const unreadCount = this.state.notifications.filter(n => !n.read).length;
+      const menuItems = this.getAdminMenuItems();
+
+      const sidebarHtml = window.Components.sidebar({
+        menuItems,
+        collapsed: this.state.sidebarCollapsed,
+        activeView: this.state.activeView
+      });
+
+      const headerHtml = window.Components.header({
+        notificationsCount: unreadCount,
+        username: (this.state.currentUser && this.state.currentUser.name) || 'User',
+        userRole: (this.state.currentUser && this.state.currentUser.role) || ''
+      });
+
+      const footerHtml = window.Components.footer();
+
+      document.getElementById("app-root").innerHTML = window.Layouts.dashboardShell({
+        sidebarHtml,
+        headerHtml,
+        contentHtml: `<div id="sandbox-preview-root" class="flex flex-col gap-6"></div>`,
+        footerHtml
+      });
+
+      document.getElementById("sandbox-preview-root").innerHTML = window.Pages.changePassword();
       window.Helpers.refreshIcons();
       return;
     }
@@ -2739,10 +2561,11 @@ window.UI = {
       else if (userRole.includes("investor")) roleKey = "investor";
 
       const allowedViews = this.state.rolePermissions[roleKey] || [];
-      if (!publicViews.includes(viewId) && !allowedViews.includes(viewId) && !viewId.startsWith("student-") && !viewId.startsWith("partner-") && !viewId.startsWith("investor-dash-") && !viewId.startsWith("franchise-dash-")) {
+      if (!publicViews.includes(viewId) && !allowedViews.includes(viewId) && viewId !== "change-password" && !viewId.startsWith("student-") && !viewId.startsWith("partner-") && !viewId.startsWith("investor-dash-") && !viewId.startsWith("franchise-dash-")) {
         console.warn(`[RBAC Guard] Access Denied: User role ${this.state.currentUser.role} is not permitted to access ${viewId}`);
         this.showToast("Access Denied (403): Insufficient permissions to view this module.", "error");
-        return;
+        // Redirect to Access Denied page
+        viewId = 'access-denied';
       }
     }
 
@@ -2841,10 +2664,27 @@ window.UI = {
     } else if (!["landing", "login-portal", "student-registration", "student-status", "franchise-application", "franchise-status", "channel-partner-registration", "channel-partner-status", "investor-registration", "investor-status", "admin-approval-engine", "admin-dashboard", "franchise-partners", "investors-management", "channel-partners-management", "lead-management", "document-management", "payments", "revenue-sharing", "training", "support-tickets", "reports", "notifications-mgt", "users", "role-mgt"].includes(viewId) && !viewId.startsWith("student-") && !viewId.startsWith("partner-") && !viewId.startsWith("investor-dash-") && !viewId.startsWith("franchise-dash-") && !viewId.startsWith("trainer-dash-") && !viewId.startsWith("accounts-dash-") && !viewId.startsWith("support-dash-") && !viewId.endsWith("-dashboard")) {
       document.getElementById("view-content-container").innerHTML = `
         <div class="glass-card p-8 text-center flex flex-col items-center justify-center gap-3">
-          <div class="text-blue-500">${window.Helpers.icon("code", "w-10 h-10")}</div>
-          <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Module View: ${viewId}</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm">This is a layout placeholder shell for the <b>${viewId}</b> module. Business logic, data grids, and CRUD forms will be implemented in the next module instructions.</p>
-          ${window.Components.button({ variant: "outline", size: "sm", label: "Back to Design System Playground", onclick: "UI.navigateTo('sandbox')" })}
+          <div class="text-blue-500">${window.Helpers.icon("info", "w-10 h-10")}</div>
+          <div class="space-y-6 max-w-3xl">
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-extrabold text-slate-800 dark:text-slate-100">${viewId} — Content Not Available</h2>
+              ${window.Components.button({ variant: "primary", size: "md", label: "Back", onclick: "UI.navigateTo('landing')" })}
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400">The requested module does not have a published page. Use the navigation to access Home, About, Courses, Franchise, or Contact for full site content.</p>
+            <div class="grid gap-6 grid-cols-1 sm:grid-cols-2">
+              <div class="p-4 bg-white dark:bg-slate-800 rounded-lg shadow text-left">
+                <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Module Summary</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">This module is not currently published. Reach out via Contact for assistance or check the Courses page for program details.</p>
+              </div>
+              <div class="p-4 bg-white dark:bg-slate-800 rounded-lg shadow text-left">
+                <h3 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Quick Links</h3>
+                <div class="mt-3 flex gap-3">
+                  ${window.Components.button({ variant: "outline", size: "sm", label: "Courses", onclick: "UI.navigateTo('courses')" })}
+                  ${window.Components.button({ variant: "outline", size: "sm", label: "Contact", onclick: "UI.navigateTo('contact')" })}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -3156,7 +2996,7 @@ window.UI = {
       body: `
         <div class="flex flex-col gap-4">
           <p class="text-xs text-slate-500 dark:text-slate-400">Sliders are used to update detailed metadata parameters without taking the user out of the grid context.</p>
-          ${window.Components.textInput({ label: "Corporate Owner Full Name", id: "dr-input-owner", placeholder: "e.g. Subramanian K.", icon: "user" })}
+          ${window.Components.textInput({ label: "Corporate Owner Full Name", id: "dr-input-owner", placeholder: "e.g. Your Name", icon: "user" })}
           ${window.Components.textInput({ label: "Contact Phone Number", id: "dr-input-phone", placeholder: "+91 98765 43210", icon: "phone" })}
           ${window.Components.textInput({ label: "Registered Email", id: "dr-input-email", placeholder: "chennai@learnova.demo", icon: "mail" })}
         </div>
@@ -3350,19 +3190,8 @@ window.UI = {
     passInput.disabled = true;
     if (spinner) spinner.classList.remove("hidden");
 
-    // 3. API Call Selector
-    let loginPromise;
-    if (detectedRole === "admin") loginPromise = window.API.loginAdmin(email, password);
-    else if (detectedRole === "franchise") loginPromise = window.API.loginFranchise(email, password);
-    else if (detectedRole === "student") loginPromise = window.API.loginStudent(email, password);
-    else if (detectedRole === "partner") loginPromise = window.API.loginPartner(email, password);
-    else if (detectedRole === "investor") loginPromise = window.API.loginInvestor(email, password);
-    else if (detectedRole === "branch") loginPromise = window.API.loginBranch(email, password);
-    else if (detectedRole === "staff") loginPromise = window.API.loginStaff(email, password);
-    else if (detectedRole === "parent") loginPromise = window.API.loginParent(email, password);
-    else loginPromise = Promise.reject({ message: "Unknown role mapping" });
-
-    loginPromise.then(res => {
+    // 3. Call backend login via API wrapper
+    window.API.login(email, password).then(res => {
       submitBtn.disabled = false;
       emailInput.disabled = false;
       passInput.disabled = false;
@@ -3370,13 +3199,29 @@ window.UI = {
 
       if (res.success) {
         this.state.currentUser = res.user;
+        try { localStorage.setItem('currentUser', JSON.stringify(res.user)); } catch (e) {}
         this.showToast(`Authenticated successfully as ${res.user.name}!`, "success");
-        
-        // Reset active login role selection state
         this.state.activeLoginRole = null;
-        
-        // Redirect dynamically to the correct dashboard via central router
-        window.location.hash = "#/dashboard";
+
+        // Force password change flow
+        if (res.user.mustChangePassword) {
+          window.location.hash = "#/change-password";
+          return;
+        }
+
+        // Redirect by role
+        const role = (res.user.role || '').toLowerCase();
+        if (role.includes('admin')) window.location.hash = '#/dashboard';
+        else if (role.includes('student')) window.location.hash = '#/student-dashboard';
+        else if (role.includes('franchise')) window.location.hash = '#/franchise-dashboard';
+        else if (role.includes('center') || role.includes('branch')) window.location.hash = '#/branch-dashboard';
+        else if (role.includes('trainer')) window.location.hash = '#/trainer-dashboard';
+        else if (role.includes('partner') || role.includes('channel')) window.location.hash = '#/channel-partner-dashboard';
+        else if (role.includes('investor')) window.location.hash = '#/investor-dashboard';
+        else if (role.includes('support')) window.location.hash = '#/support-executive-dashboard';
+        else if (role.includes('accounts')) window.location.hash = '#/accounts-dashboard';
+        else window.location.hash = '#/dashboard';
+
       } else {
         this.showToast(res.message || "Failed to authenticate partner session.", "error");
       }
@@ -3385,7 +3230,7 @@ window.UI = {
       emailInput.disabled = false;
       passInput.disabled = false;
       if (spinner) spinner.classList.add("hidden");
-      this.showToast(err.message || "EspoCRM server pipeline communication failed.", "error");
+      this.showToast(err.message || "Server communication failed.", "error");
     });
   },
 
@@ -11037,21 +10882,23 @@ window.UI = {
   logout: function() {
     console.log("[Learnova Hub] Securely logging out session.");
 
-    localStorage.clear();
-    sessionStorage.clear();
+    fetch('backend/api/logout.php', { method: 'POST' }).finally(() => {
+      localStorage.clear();
+      sessionStorage.clear();
 
-    this.state.activeLoginRole = null;
-    this.state.activeView = "landing";
-    this.state.roleDetailsId = null;
-    this.state.userDetailsId = null;
-    this.state.currentUser = null;
+      this.state.activeLoginRole = null;
+      this.state.activeView = "landing";
+      this.state.roleDetailsId = null;
+      this.state.userDetailsId = null;
+      this.state.currentUser = null;
 
-    window.history.pushState(null, "", window.location.href);
-    window.addEventListener("popstate", function() {
       window.history.pushState(null, "", window.location.href);
-    });
+      window.addEventListener("popstate", function() {
+        window.history.pushState(null, "", window.location.href);
+      });
 
-    this.showToast("Session closed successfully. Redirecting to home...", "info");
-    window.location.hash = "#/";
+      this.showToast("Session closed successfully. Redirecting to home...", "info");
+      window.location.hash = "#/";
+    });
   }
 };

@@ -24,8 +24,8 @@ window.Pages.channelPartnerDashboard = function({
     const totalLeads = partnerLeads.length;
     const qualifiedLeads = partnerLeads.filter(l => l.status === "Qualified").length;
     const convertedLeads = partnerLeads.filter(l => l.status === "Converted").length;
-    const monthlyCommission = "₹45,000";
-    const pendingCommission = "₹15,000";
+    const monthlyCommission = "₹0";
+    const pendingCommission = "₹0";
     const notificationsCount = partnerNotifications.length;
 
     const kpisHtml = `
@@ -45,23 +45,8 @@ window.Pages.channelPartnerDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("activity", "w-4 h-4 text-blue-500")} Referral Pipeline Funnel
         </h3>
-        <div class="grid grid-cols-4 gap-2 text-center">
-          <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-            <span class="text-lg font-black text-slate-700 dark:text-slate-200">4</span>
-            <p class="text-[9px] text-slate-450 uppercase font-black tracking-wider mt-0.5">New</p>
-          </div>
-          <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-            <span class="text-lg font-black text-slate-700 dark:text-slate-200">6</span>
-            <p class="text-[9px] text-slate-450 uppercase font-black tracking-wider mt-0.5">Contacted</p>
-          </div>
-          <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-            <span class="text-lg font-black text-indigo-500">2</span>
-            <p class="text-[9px] text-slate-450 uppercase font-black tracking-wider mt-0.5">Qualified</p>
-          </div>
-          <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl">
-            <span class="text-lg font-black text-emerald-600">8</span>
-            <p class="text-[9px] text-slate-450 uppercase font-black tracking-wider mt-0.5">Converted</p>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-4 text-center text-xs text-slate-400">
+          No referral pipeline data has been added yet.
         </div>
       </div>
     `;
@@ -92,15 +77,9 @@ window.Pages.channelPartnerDashboard = function({
         <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
           ${window.Helpers.icon("credit-card", "w-4 h-4 text-emerald-500")} Commission payout overview
         </h3>
-        <div class="flex flex-col gap-2 bg-emerald-500/5 border border-emerald-500/10 rounded-xl p-3">
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Settled Bank Account:</span> <span class="font-bold text-slate-800 dark:text-slate-200 font-mono">Axis Bank *29384</span>
-          </div>
-          <div class="flex justify-between items-center text-[10px] text-slate-400">
-            <span>Last Dispatched:</span> <span class="font-bold text-slate-800 dark:text-slate-200 font-mono">2026-06-25</span>
-          </div>
+        <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-3 text-center text-[10px] text-slate-400">
+          No commission settlements are available yet.
         </div>
-        <div class="text-[10px] text-slate-450 text-center font-bold">Unsettled Referral Commission: ₹15,000 (Processing)</div>
       </div>
     `;
 
@@ -254,19 +233,19 @@ window.Pages.channelPartnerDashboard = function({
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Monthly Commissions</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹45,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Yearly Commissions</span>
-            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹1,80,000</span>
+            <span class="text-2xl font-black text-slate-850 dark:text-slate-100 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Pending Commission</span>
-            <span class="text-2xl font-black text-amber-600 block mt-1">₹15,000</span>
+            <span class="text-2xl font-black text-amber-600 block mt-1">₹0</span>
           </div>
           <div class="p-4 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-2xl">
             <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider block">Total Paid Settlements</span>
-            <span class="text-2xl font-black text-emerald-600 block mt-1">₹90,000</span>
+            <span class="text-2xl font-black text-emerald-600 block mt-1">₹0</span>
           </div>
         </div>
 
@@ -277,11 +256,8 @@ window.Pages.channelPartnerDashboard = function({
             <h3 class="text-xs font-black text-slate-400 uppercase tracking-widest">Payout History Logs</h3>
           </div>
           <div class="p-3 text-[11px] text-slate-500 font-semibold flex flex-col gap-2.5">
-            <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-              <span>Royalty Commissions Payout (June 2026)</span> <span class="font-bold">₹45,000</span> <span class="text-emerald-600 font-extrabold">Paid (Axis Bank *29384)</span>
-            </div>
-            <div class="p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-xl flex items-center justify-between">
-              <span>Royalty Commissions Payout (May 2026)</span> <span class="font-bold">₹45,000</span> <span class="text-emerald-600 font-extrabold">Paid (Axis Bank *29384)</span>
+            <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-3 text-center text-slate-400">
+              No payout history available yet.
             </div>
           </div>
         </div>
@@ -305,10 +281,8 @@ window.Pages.channelPartnerDashboard = function({
               <span class="text-[8px] text-slate-400 uppercase tracking-widest font-black">Conversion</span>
             </div>
           </div>
-          <div class="flex justify-between items-center text-xs font-semibold border-t border-slate-100 dark:border-slate-800 pt-3">
-            <span>Referred Leads: 20</span>
-            <span>Qualified: 12</span>
-            <span>Converted: 8</span>
+          <div class="rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 p-3 text-center text-xs text-slate-400">
+            Performance data will appear once referrals are recorded.
           </div>
         </div>
 

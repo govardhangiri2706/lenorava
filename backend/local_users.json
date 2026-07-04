@@ -1,0 +1,83 @@
+[
+    {
+        "id": "local_6a4779dc34d5d",
+        "name": "System Administrator",
+        "email": "admin@learnova.com",
+        "password": "$2y$10$ksnVsjsFr7VMbzZJt7VGEuKqXUzppXvK2JZiz7wAzBnnzpGLmXbfu",
+        "role": "Admin",
+        "status": "Active",
+        "mustChangePassword": true
+    },
+    {
+        "id": "local_6a4779dc45b70",
+        "name": "Franchise Partner",
+        "email": "franchise@learnova.com",
+        "password": "$2y$10$yDiN\/suQe.mZdskGx\/8\/jujMWIMC5KqIw0NN1P\/wbpk.tUEn0yc4a",
+        "role": "Franchise",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dc59ea5",
+        "name": "Student Enrollee",
+        "email": "student@learnova.com",
+        "password": "$2y$10$z9V1XBNTJWa1cQfWcdtIPOm8ARRZiZOlX4h\/6bcp6QPRi1MGULGAK",
+        "role": "Student",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dc6b362",
+        "name": "Channel Partner",
+        "email": "partner@learnova.com",
+        "password": "$2y$10$KKtA\/ZnVICkzE4vRvWoltOdzBGBrc0ex5nuBTKbrJYgOJRnNF3Zfq",
+        "role": "Partner",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dc79ea9",
+        "name": "Capital Investor",
+        "email": "investor@learnova.com",
+        "password": "$2y$10$RrwMWxr.ECwMbR5RZ95pfeUcqYDDvutDLVjaFCVS\/itbbEfCPj\/fe",
+        "role": "Investor",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dc88cca",
+        "name": "Center Admin",
+        "email": "center@learnova.com",
+        "password": "$2y$10$TbNy4NMA8qECM5sOUYkVpepVXlREFEevBEgtrKp9dI6fAL6SWzRDW",
+        "role": "Center",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dc96e72",
+        "name": "Trainer",
+        "email": "trainer@learnova.com",
+        "password": "$2y$10$J2MfWoF1TYQDjhFHu6NmneGv83lTVDJn5e\/.oRkLrx2QAwlVsgDta",
+        "role": "Trainer",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dca6bc2",
+        "name": "Support Executive",
+        "email": "support@learnova.com",
+        "password": "$2y$10$pPNcZRXLfKQAK3CsJaDAmeaJzBDFZ7\/OS5tujDKYZBVgGZOWOUVwS",
+        "role": "Support",
+        "status": "Active",
+        "mustChangePassword": false
+    },
+    {
+        "id": "local_6a4779dcb8459",
+        "name": "Accounts",
+        "email": "accounts@learnova.com",
+        "password": "$2y$10$BYc6FC99ONSMOYzOleXRTere99sjIjHwylWdqIc2lCwwXxR1yn6IC",
+        "role": "Accounts",
+        "status": "Active",
+        "mustChangePassword": false
+    }
+]
